@@ -83,6 +83,10 @@ Establish a repeatable baseline on representative target hardware. Profile CPU a
 - Are tests deterministic and representative?
 - Is complexity justified by measured needs?
 
+## Practical learning sequence
+
+Follow [the staged C++ learning path](LEARNING-PATH.md). Begin with the [C++20 grid-game example](../../examples/cpp/grid-game/README.md), which separates deterministic game rules from console I/O and includes regression tests. Build it from a clean directory before extending it.
+
 ## Official references
 
 - C++ language reference: https://en.cppreference.com/w/cpp
