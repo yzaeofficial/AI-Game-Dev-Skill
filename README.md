@@ -6,6 +6,9 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 
 ## Start here
 
+- [PC and mobile game project plan](docs/PROJECT-PLANNING.md) — discovery, engine experiments, concept selection, vertical-slice criteria, and risks.
+- [Game project research register](research/RESEARCH-REGISTER.md) — official technical sources, AI-skill research leads, and experiment templates.
+
 - [Evidence-driven game debugging](skills/debugging/SKILL.md) — root-cause-first bug investigation and regression prevention.
 - [Debugging research references](skills/debugging/REFERENCES.md) — official documentation and reviewed community research.
 - [Modern C++ game development](skills/cpp/SKILL.md) — C++ foundations, Unreal-specific practices, native engine work, debugging, and performance.
