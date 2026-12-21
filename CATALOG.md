@@ -14,6 +14,8 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 | Skill / guide | Purpose |
 |---|---|
 | [Game character development](skills/characters/SKILL.md) | Character identity and design, modeling, rigging, animation, engine integration, and mobile verification. |
+| [Game environment art](skills/environment-art/SKILL.md) | Terrain, vegetation, composition, materials, lighting, environment-state changes, and visual QA. |
+| [Mobile browser game development](skills/mobile-web/SKILL.md) | Touch input, orientation, camera controls, HUD, lifecycle, persistence, and physical-device verification. |
 | [Evidence-driven game debugging](skills/debugging/SKILL.md) | Root-cause investigation across browser, Three.js, gameplay, assets, performance, tests, and builds. |
 | [Debugging research references](skills/debugging/REFERENCES.md) | Official documentation and community research. |
 | [Modern C++ game development](skills/cpp/SKILL.md) | C++ language foundations, Unreal-specific rules, native engine work, debugging, and profiling. |
