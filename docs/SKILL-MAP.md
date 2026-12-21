@@ -2,6 +2,19 @@
 
 This map defines the reusable skill coverage expected in this repository. It is organized by the game-development lifecycle rather than by a single engine.
 
+## 0. Debugging and verification foundation
+
+The debugging workflow is a prerequisite for implementation work, not a final-stage activity.
+
+- Reproduce the exact symptom before proposing a fix.
+- Read complete errors, stack traces, logs, diffs, and version information.
+- Trace data and state across system boundaries.
+- Form falsifiable hypotheses and test one variable at a time.
+- Build regression tests and verify the affected runtime flow.
+- Profile before optimizing and report unavailable checks honestly.
+
+See [Evidence-driven Game Debugging](../skills/debugging/SKILL.md) and its [research references](../skills/debugging/REFERENCES.md).
+
 ## 1. Discovery and planning
 
 - Turn a game idea into a concise concept brief.
