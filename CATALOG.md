@@ -2,6 +2,13 @@
 
 This catalog tracks reusable AI-agent skills, workflows, and technical references. It is curated, not exhaustive.
 
+## Project planning and research
+
+| Document | Purpose |
+|---|---|
+| [PC and mobile game project plan](docs/PROJECT-PLANNING.md) | Project phases, engine evaluation, concept selection, cross-platform constraints, risks, and acceptance criteria. |
+| [Game project research register](research/RESEARCH-REGISTER.md) | Source register, engine experiment template, player research template, concept brief, and decision log. |
+
 ## Skills maintained in this repository
 
 | Skill / guide | Purpose |
