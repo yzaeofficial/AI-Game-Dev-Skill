@@ -1,15 +1,18 @@
 # AI-Game-Dev-Skill
 
-A curated, version-aware library of skills and references for AI-assisted game development.
+A curated, version-aware library of skills and references for AI-assisted game development across engines and programming languages.
 
-The goal is to help plan, design, build, test, optimize, debug, and ship games with reliable workflows across browser technologies and game engines. This repository is intended to be reusable across projects; individual games should keep their own requirements and architecture.
+The goal is to plan, design, build, test, optimize, debug, and ship games with reliable workflows. Individual games should keep their own requirements and architecture.
 
 ## Start here
 
-- [Evidence-driven game debugging](skills/debugging/SKILL.md) — root-cause-first workflow for bugs, runtime failures, performance issues, and regression prevention.
+- [Evidence-driven game debugging](skills/debugging/SKILL.md) — root-cause-first bug investigation and regression prevention.
 - [Debugging research references](skills/debugging/REFERENCES.md) — official documentation and reviewed community research.
-- [Skill catalog](CATALOG.md) — curated repositories and technology references.
-- [Skill map](docs/SKILL-MAP.md) — lifecycle coverage and planned Three.js/browser 3D skill areas.
+- [Modern C++ game development](skills/cpp/SKILL.md) — C++ foundations, Unreal-specific practices, native engine work, debugging, and performance.
+- [Programming language map](skills/languages/PROGRAMMING-LANGUAGE-MAP.md) — C++, C#, Rust, TypeScript, JavaScript, GDScript, Lua/Luau, and Python learning tracks.
+- [Engine ecosystem map](skills/engines/ENGINE-ECOSYSTEM-MAP.md) — browser, native, and cross-platform game engines.
+- [Skill catalog](CATALOG.md) — curated AI-skill repositories and technical references.
+- [Skill map](docs/SKILL-MAP.md) — development lifecycle and planned coverage.
 - [Sourcing and quality policy](docs/INTEGRATION-POLICY.md) — licensing, provenance, quality, and maintenance rules.
 
 ## Working principles
@@ -24,6 +27,6 @@ The goal is to help plan, design, build, test, optimize, debug, and ship games w
 
 ## Repository status
 
-The repository now includes its initial debugging skill and research index, alongside the game-development catalog and lifecycle map. The debugging skill is original project guidance informed by official documentation and reviewed community references. Third-party skill files will only be imported when their license permits it; otherwise, this repository will link to the source and provide original guidance.
+The repository contains an original debugging workflow, a modern C++ skill, language and engine maps, and a curated catalog of external AI-skill research. These materials are a foundation, not proof of hands-on mastery across every language or engine. Practical examples and version-specific skills must be built and tested before being marked verified.
 
-See [INTEGRATION-POLICY.md](docs/INTEGRATION-POLICY.md) before adding external content.
+Third-party skill files will only be imported when their license permits it. Otherwise, this repository links to the source and provides original guidance.
