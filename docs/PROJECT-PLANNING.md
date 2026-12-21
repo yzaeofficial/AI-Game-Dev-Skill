@@ -214,3 +214,79 @@ Before detailed environment setup or platform-specific instructions, confirm:
 3. Whether the initial prototype should prioritize 2D or 3D, if there is already a preference.
 
 Do not block general research on these answers. They are required before choosing exact SDKs, build steps, and performance targets.
+
+
+## 11. Phone-only development environment (current constraint)
+
+**Current environment:** Android phone only. Desktop operating system and computer hardware are not available. The mobile target is Android. The game dimension remains undecided.
+
+This changes the experiment order. The first prototype must be possible to create, edit, run, and export from Android itself. Do not make a desktop editor, desktop compiler, or desktop-only workflow a prerequisite.
+
+### Candidate order
+
+1. **Godot Android Editor — primary full-engine candidate.** Test a small 2D project first, then a minimal 3D scene only if the device handles the editor comfortably. Use GDScript for this phone-only experiment. The Android editor has known limitations and its interface is not optimized for phone form factors; C# is not supported in the Android editor. Verify current release requirements and compatibility before installing.
+2. **GDevelop Android app — low-friction 2D comparison.** Test whether its event-based workflow is comfortable on the phone and whether its export options fit the project's intended distribution. It is a useful comparison, not an automatic final choice.
+3. **Browser-based prototype — optional fallback.** Use a lightweight browser prototype only if the editor workflow is blocked. Keep the scope small and test browser performance on the phone. Do not assume a browser prototype is equivalent to a native Android build.
+4. **Termux + C++ — separate learning track.** Use it for command-line C++ exercises, Git, and small CMake projects if the phone has sufficient storage and memory. This is not the first game-engine experiment and does not replace testing an engine's Android export pipeline.
+5. **Unity / Unreal / desktop-first Bevy and native SDL workflows — defer.** Revisit when a computer is available or a verified remote development environment is intentionally chosen. Do not force a desktop workflow onto the phone.
+
+### Phone-only experiment sequence
+
+**Experiment 0 — Device capability audit**
+- Record exact phone model, Android version, available RAM (including whether the figure is physical or virtual/extended RAM), free storage, chipset/GPU if available, and screen resolution.
+- Check whether the device meets the current Godot Android editor requirements.
+- Confirm sufficient free storage before downloading editors, export templates, or build dependencies.
+- Test whether a Bluetooth keyboard/mouse is available; treat it as optional, not assumed.
+- Do not change developer settings or grant broad file permissions unless the editor's documented workflow requires them and the permission is understood.
+
+**Experiment 1 — Godot 2D editor smoke test**
+- Create a new empty project.
+- Add one scene, a controllable object, a floor or boundary, and one interaction.
+- Run it inside the editor.
+- Close and reopen the project; confirm files and scene state persist.
+- Record editor responsiveness, touch usability, crashes, thermal behavior, and memory pressure.
+- Export and install a test APK using the currently documented Android workflow and companion build support, if available on the device.
+
+**Experiment 2 — GDevelop 2D comparison**
+- Recreate the same tiny gameplay loop.
+- Compare editing effort, touch workflow, runtime behavior, export options, project portability, and source/version-control access.
+- Record any features that require paid plans or online services; do not assume they are available.
+
+**Experiment 3 — Minimal 3D feasibility**
+- Only after a 2D editor workflow is stable, create a small 3D scene with one simple mesh, camera, light, and basic movement.
+- Prefer a compatibility/mobile renderer appropriate to the device.
+- Test editor performance separately from exported-game performance.
+- Stop if the editor repeatedly becomes unstable or the device overheats.
+
+**Experiment 4 — Android package verification**
+- Install the exported package on the same phone.
+- Test fresh launch, pause/resume, orientation, touch controls, restart, and offline behavior.
+- Record install size, startup time, frame pacing, memory behavior, and any crashes.
+- A project running in the editor is not proof that its exported APK works.
+
+### What phone-only testing can and cannot prove
+
+Can be tested now:
+- Android editor usability and stability.
+- Android runtime behavior and performance on this device.
+- Touch input, UI scaling, pause/resume, and package installation.
+- Small C++ command-line exercises if the required toolchain works.
+
+Cannot be fully verified without additional hardware or a suitable remote build/test environment:
+- Windows/macOS/Linux desktop builds and desktop controls.
+- PC GPU performance and broad hardware compatibility.
+- iOS build/signing and App Store submission.
+- Cross-device Android performance beyond the one available phone.
+
+Keep PC support in the architecture and input design, but label PC builds **not yet tested**. Do not claim cross-platform completion until a real desktop build has been produced and tested.
+
+### Revised immediate priorities
+
+- [ ] Identify exact phone model and Android version.
+- [ ] Record free storage and available RAM.
+- [ ] Check Godot Android editor compatibility against official current requirements.
+- [ ] Try the smallest Godot 2D project before attempting 3D.
+- [ ] Verify the current GABE companion-app workflow and whether it works on this device.
+- [ ] Run the same 2D loop in GDevelop.
+- [ ] Compare both using the same rubric and keep a written experiment log.
+- [ ] Defer desktop-only engines until a computer or verified remote environment is available.
