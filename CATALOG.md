@@ -2,6 +2,13 @@
 
 This catalog tracks reusable AI-agent skills, workflows, and technical references for game development. It is a curated starting point, not an exhaustive list of GitHub projects.
 
+## Core skills in this repository
+
+| Skill | Purpose |
+|---|---|
+| [Evidence-driven game debugging](skills/debugging/SKILL.md) | Root-cause investigation across browser, JavaScript/TypeScript, Three.js, gameplay simulation, assets, performance, tests, and builds. |
+| [Debugging research references](skills/debugging/REFERENCES.md) | Official documentation and community research reviewed for the debugging workflow. |
+
 ## General game development
 
 | Repository | Focus | Notes |
@@ -11,6 +18,18 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 | [ndragun92/gamedev-craft](https://github.com/ndragun92/gamedev-craft) | Concept and vertical-slice workflows | Covers concept definition, game pillars, vertical-slice planning, and deterministic foundations. |
 | [Yuki001/game-dev-skills](https://github.com/Yuki001/game-dev-skills) | Design and production workflow | Candidate reference for design review, architecture, asset workflows, and milestones. |
 | [setcodes/gamedev-skills](https://github.com/setcodes/gamedev-skills) | Game design | Candidate reference for mechanics, progression, design artifacts, and playtest planning. |
+
+## Debugging and QA research
+
+| Repository | Focus | Notes |
+|---|---|---|
+| [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | Systematic debugging | MIT-licensed source declares a root-cause-first debugging workflow; used as a methodology reference, not copied verbatim. |
+| [chrislaupama/threejs-game-studio](https://github.com/chrislaupama/threejs-game-studio) | Three.js game production and verification | MIT license checked; useful reference for runtime diagnostics, game-specific verification, and version-aware Three.js workflows. |
+| [Nice-Wolf-Studio/claude-skills-threejs-ecs-ts](https://github.com/Nice-Wolf-Studio/claude-skills-threejs-ecs-ts) | Three.js profiling | Search surfaced target-device profiling, renderer statistics, WebGL inspection, and GPU profiling. License review still required before copying. |
+| [NaveedTechLab/skills-library](https://github.com/NaveedTechLab/skills-library) | WebGL performance | Search surfaced browser profiling and WebGL debugging tool references. License review still required before copying. |
+| [stas00/the-art-of-debugging](https://github.com/stas00/the-art-of-debugging) | General systems debugging | Broad reference for crashes, hangs, memory pressure, and performance diagnosis; not adopted as a game skill. |
+
+See [debugging references](skills/debugging/REFERENCES.md) for official browser, Playwright, Node.js, and Three.js documentation.
 
 ## Engine and framework references
 
