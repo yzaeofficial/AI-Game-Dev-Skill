@@ -22,6 +22,22 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 - [Skill map](docs/SKILL-MAP.md) — development lifecycle and planned coverage.
 - [Sourcing and quality policy](docs/INTEGRATION-POLICY.md) — licensing, provenance, quality, and maintenance rules.
 
+## Core development skills
+
+- [Game design and playtesting](skills/design/GAME-DESIGN-AND-PLAYTESTING.md)
+- [Gameplay architecture](skills/architecture/GAMEPLAY-ARCHITECTURE.md)
+- [Game AI](skills/ai/GAME-AI.md) and [behavior trees / utility AI](skills/ai/BEHAVIOR-TREES-UTILITY-AI.md)
+- [Input systems](skills/input/INPUT-SYSTEMS.md) and [camera systems](skills/camera/CAMERA-SYSTEMS.md)
+- [Physics tuning](skills/physics/PHYSICS-TUNING.md) and [runtime animation](skills/animation/ANIMATION-SYSTEMS.md)
+- [Game UI/UX](skills/ui-ux/GAME-UI-UX.md) and [game feel](skills/feel/GAME-FEEL.md)
+- [Game audio design](skills/audio/GAME-AUDIO-DESIGN.md)
+- [Game asset production](skills/assets/GAME-ASSET-PRODUCTION.md)
+- [Level design](skills/level-design/LEVEL-DESIGN.md) and [procedural generation](skills/procedural/PROCEDURAL-GENERATION.md)
+- [Save systems](skills/save/SAVE-SYSTEMS.md) and [multiplayer networking](skills/networking/MULTIPLAYER-NETWORKING.md)
+- [Shader programming](skills/shaders/SHADER-PROGRAMMING.md) and [performance optimization](skills/performance/PERFORMANCE-OPTIMIZATION.md)
+- [Game QA and release](skills/qa/GAME-QA-AND-RELEASE.md)
+- [Dialogue systems](skills/narrative/DIALOGUE-SYSTEMS.md) for narrative-driven projects
+
 ## Working principles
 
 1. Inspect the existing game project before proposing changes.
