@@ -290,3 +290,36 @@ Keep PC support in the architecture and input design, but label PC builds **not 
 - [ ] Run the same 2D loop in GDevelop.
 - [ ] Compare both using the same rubric and keep a written experiment log.
 - [ ] Defer desktop-only engines until a computer or verified remote environment is available.
+
+
+## 12. Current development device profile
+
+The project owner supplied a device-information screenshot. Record the following as the current baseline:
+
+| Property | Observed value |
+|---|---|
+| Device marketing name | Infinix SMART 20 (as displayed) |
+| Model identifier | Infinix X6840 |
+| SoC | MediaTek Helio G81 Ultimate |
+| Physical RAM | 4 GB |
+| Extended/virtual RAM | 4 GB additional (do not count as physical RAM) |
+| Internal storage capacity | 64 GB |
+| Storage used | 45.76 GB |
+| Approximate free storage at capture | 18.24 GB |
+| Android version | 16 |
+| Display resolution | 720 × 1576 |
+| Battery capacity shown | 5200 mAh |
+
+The screenshot does not identify the GPU model, OpenGL ES version, available memory at runtime, refresh rate, or exact Godot editor compatibility. Verify these rather than inferring them from the SoC.
+
+### Implications
+
+- Godot's current stable documentation lists 6 GB RAM as recommended for the native Android editor. This phone reports 4 GB physical RAM, so it is below the recommendation. Extended RAM is not equivalent to physical RAM.
+- Treat Godot Android Editor as a feasibility test, not a guaranteed comfortable workflow.
+- Begin with a very small 2D project and close background apps before testing.
+- Check the device's actual graphics API support before choosing a renderer. Prefer the least demanding compatible renderer for the initial experiment.
+- Keep at least several GB of storage free; export templates and Gradle build dependencies require additional space. Record actual space before and after installation.
+- If the editor is unstable or too slow, use a lighter browser-based or visual 2D workflow and keep the engine decision open.
+
+Official requirements reference: https://docs.godotengine.org/en/stable/about/system_requirements.html
+Android editor reference: https://docs.godotengine.org/en/stable/tutorials/editor/using_the_android_editor.html
