@@ -230,3 +230,34 @@ Record editor stability and responsiveness separately from exported runtime perf
 | Project can be version-controlled | Not tested | Not tested |
 
 Do not mark these rows complete until evidence is collected from the actual phone.
+
+
+## 10. Recorded phone specification (owner-provided screenshot)
+
+| Property | Observed value |
+|---|---|
+| Device name | Infinix SMART 20 |
+| Model | X6840 |
+| SoC | MediaTek Helio G81 Ultimate |
+| Physical RAM | 4 GB |
+| Extended RAM | 4 GB (virtual; do not add to physical RAM) |
+| Storage | 64 GB total; 45.76 GB used; approximately 18.24 GB free |
+| Android | 16 |
+| Screen | 720 × 1576 |
+| Battery | 5200 mAh |
+
+Still unknown: GPU model/API support, runtime free RAM, exact Godot editor compatibility, and whether Gradle export completes reliably on this device.
+
+### Initial compatibility assessment
+
+- **Godot exported Android game:** Android version appears above the documented minimum; still verify graphics API support and test an exported APK.
+- **Godot Android editor:** the current stable system-requirements page recommends 6 GB physical RAM for the native mobile editor. The device has 4 GB physical RAM, so it is below that recommendation. This is a caution, not proof that it cannot launch.
+- **GABE export companion:** official release notes describe on-device Gradle export, but successful export on this specific phone remains untested.
+- **Storage:** approximately 18.24 GB was free in the screenshot. Recheck before installing editor/build dependencies; do not fill storage with multiple large toolchains.
+
+Sources:
+- https://docs.godotengine.org/en/stable/about/system_requirements.html
+- https://docs.godotengine.org/en/stable/tutorials/editor/using_the_android_editor.html
+- https://godotengine.org/article/gabe-stable-release/
+
+Do not mark compatibility as verified until the editor starts, a project runs, and an exported APK installs and launches.
