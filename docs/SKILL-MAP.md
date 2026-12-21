@@ -38,6 +38,8 @@ See [Evidence-driven Game Debugging](../skills/debugging/SKILL.md).
 
 See [Game Character Development](../skills/characters/SKILL.md).
 
+For Blender-based humanoid generation, MPFB/MakeHuman rigging, GLB export, per-asset licensing, and export validation, see [Blender + MPFB + MakeHuman Character Pipeline](../skills/characters/BLENDER-MPFB-PIPELINE.md).
+
 ## 2B. Environment art
 
 - Compose terrain, paths, landmarks and negative space from the gameplay camera.
