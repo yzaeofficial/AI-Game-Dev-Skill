@@ -11,6 +11,7 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 - [Modern C++ game development](skills/cpp/SKILL.md) — C++ foundations, Unreal-specific practices, native engine work, debugging, and performance.
 - [Programming language map](skills/languages/PROGRAMMING-LANGUAGE-MAP.md) — C++, C#, Rust, TypeScript, JavaScript, GDScript, Lua/Luau, and Python learning tracks.
 - [Engine ecosystem map](skills/engines/ENGINE-ECOSYSTEM-MAP.md) — browser, native, and cross-platform game engines.
+- [Multi-engine and language research references](skills/engines/RESEARCH-REFERENCES.md) — inspected community AI skills and official language/engine documentation.
 - [Skill catalog](CATALOG.md) — curated AI-skill repositories and technical references.
 - [Skill map](docs/SKILL-MAP.md) — development lifecycle and planned coverage.
 - [Sourcing and quality policy](docs/INTEGRATION-POLICY.md) — licensing, provenance, quality, and maintenance rules.
