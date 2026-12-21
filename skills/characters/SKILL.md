@@ -13,6 +13,8 @@ Produce characters that communicate identity clearly, deform correctly, animate 
 
 A character is a complete production asset, not just a mesh. The deliverable includes a design brief, model, materials, rig, animation set, export, engine integration, and verification evidence.
 
+For a focused Blender + MPFB 2 + optional MakeHuman workflow, use [Blender + MPFB + MakeHuman Character Pipeline](BLENDER-MPFB-PIPELINE.md).
+
 ## 1. Inspect before creating
 
 Before changing or generating an asset:
