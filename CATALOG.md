@@ -23,6 +23,31 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 | [Programming language map](skills/languages/PROGRAMMING-LANGUAGE-MAP.md) | C++, C#, Rust, TypeScript, JavaScript, GDScript, Lua/Luau, and Python. |
 | [Engine ecosystem map](skills/engines/ENGINE-ECOSYSTEM-MAP.md) | Alternative engines and selection guidance. |
 
+### Gameplay, systems, and production skills
+
+| Skill / guide | Purpose |
+|---|---|
+| [Game design and playtesting](skills/design/GAME-DESIGN-AND-PLAYTESTING.md) | Core loop, mechanics, prototype hypotheses, and evidence-based playtests. |
+| [Gameplay architecture](skills/architecture/GAMEPLAY-ARCHITECTURE.md) | State ownership, system boundaries, lifecycle, and maintainable gameplay structure. |
+| [Game AI](skills/ai/GAME-AI.md) | NPC perception, decision models, navigation, steering, and fairness checks. |
+| [Behavior trees and utility AI](skills/ai/BEHAVIOR-TREES-UTILITY-AI.md) | Node lifecycle, reactive behavior, utility scoring, and deterministic tests. |
+| [Input systems](skills/input/INPUT-SYSTEMS.md) | Named actions, device abstraction, touch, deadzones, buffering, and rebinding. |
+| [Camera systems](skills/camera/CAMERA-SYSTEMS.md) | Follow, orbit, first-person, collision, bounds, and frame-rate-independent smoothing. |
+| [Physics tuning](skills/physics/PHYSICS-TUNING.md) | Fixed-step simulation, interpolation, collision stability, and CCD. |
+| [Runtime animation systems](skills/animation/ANIMATION-SYSTEMS.md) | State machines, blending, retargeting, root motion, and IK. |
+| [Game UI/UX](skills/ui-ux/GAME-UI-UX.md) | Responsive HUD, menus, safe areas, focus navigation, and accessibility. |
+| [Game feel](skills/feel/GAME-FEEL.md) | Responsive feedback, easing, camera effects, motion settings, and event composition. |
+| [Game audio design](skills/audio/GAME-AUDIO-DESIGN.md) | Audio routing, mix controls, adaptive music, spatial audio, and QA. |
+| [Game asset production](skills/assets/GAME-ASSET-PRODUCTION.md) | Art consistency, asset manifests, technical QA, optimization, and provenance. |
+| [Level design](skills/level-design/LEVEL-DESIGN.md) | Blockouts, player metrics, pacing, navigation, and soft-lock prevention. |
+| [Procedural generation](skills/procedural/PROCEDURAL-GENERATION.md) | Seeded randomness, content algorithms, deterministic replay, and validity checks. |
+| [Save systems](skills/save/SAVE-SYSTEMS.md) | Atomic persistence, schema versions, migrations, backups, and recovery. |
+| [Multiplayer networking](skills/networking/MULTIPLAYER-NETWORKING.md) | Authority, replication, prediction, latency, validation, and network testing. |
+| [Shader programming](skills/shaders/SHADER-PROGRAMMING.md) | Portable shader concepts, coordinate spaces, precision, and GPU cost. |
+| [Performance optimization](skills/performance/PERFORMANCE-OPTIMIZATION.md) | CPU/GPU/memory profiling, frame pacing, budgets, and target-device measurement. |
+| [Game QA and release](skills/qa/GAME-QA-AND-RELEASE.md) | Automated tests, runtime smoke tests, platform exports, and release gates. |
+| [Dialogue systems](skills/narrative/DIALOGUE-SYSTEMS.md) | Branching dialogue, narrative variables, localization IDs, and graph validation. |
+
 ## Multi-engine AI skill collections
 
 | Repository | Coverage | Notes |
