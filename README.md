@@ -9,6 +9,8 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 - [Evidence-driven game debugging](skills/debugging/SKILL.md) — root-cause-first bug investigation and regression prevention.
 - [Debugging research references](skills/debugging/REFERENCES.md) — official documentation and reviewed community research.
 - [Modern C++ game development](skills/cpp/SKILL.md) — C++ foundations, Unreal-specific practices, native engine work, debugging, and performance.
+- [C++ learning path](skills/cpp/LEARNING-PATH.md) — staged exercises with explicit pass criteria.
+- [C++ grid-game example](examples/cpp/grid-game/README.md) — a buildable C++20 sample with tests.
 - [Programming language map](skills/languages/PROGRAMMING-LANGUAGE-MAP.md) — C++, C#, Rust, TypeScript, JavaScript, GDScript, Lua/Luau, and Python learning tracks.
 - [Engine ecosystem map](skills/engines/ENGINE-ECOSYSTEM-MAP.md) — browser, native, and cross-platform game engines.
 - [Multi-engine and language research references](skills/engines/RESEARCH-REFERENCES.md) — inspected community AI skills and official language/engine documentation.
