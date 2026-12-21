@@ -14,6 +14,7 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 | Skill / guide | Purpose |
 |---|---|
 | [Game character development](skills/characters/SKILL.md) | Character identity and design, modeling, rigging, animation, engine integration, and mobile verification. |
+| [Blender + MPFB + MakeHuman character pipeline](skills/characters/BLENDER-MPFB-PIPELINE.md) | Human generation, rigging, GLB export, asset provenance, licensing, and validation. |
 | [Game environment art](skills/environment-art/SKILL.md) | Terrain, vegetation, composition, materials, lighting, environment-state changes, and visual QA. |
 | [Mobile browser game development](skills/mobile-web/SKILL.md) | Touch input, orientation, camera controls, HUD, lifecycle, persistence, and physical-device verification. |
 | [Evidence-driven game debugging](skills/debugging/SKILL.md) | Root-cause investigation across browser, Three.js, gameplay, assets, performance, tests, and builds. |
