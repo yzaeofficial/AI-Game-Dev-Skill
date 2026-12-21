@@ -38,6 +38,15 @@ See [Evidence-driven Game Debugging](../skills/debugging/SKILL.md).
 
 See [Game Character Development](../skills/characters/SKILL.md).
 
+## 2B. Environment art
+
+- Compose terrain, paths, landmarks and negative space from the gameplay camera.
+- Create authored vegetation families and ecological placement variation.
+- Build material response, lighting, atmosphere and meaningful environment-state changes.
+- Measure runtime cost and verify fixed camera views on the target device.
+
+See [Game Environment Art](../skills/environment-art/SKILL.md).
+
 ## 3. Architecture and foundations
 
 - Choose an engine/framework based on project constraints.
@@ -64,14 +73,23 @@ See [Engine Ecosystem Map](../skills/engines/ENGINE-ECOSYSTEM-MAP.md).
 
 Keep separate version-aware guidance for Unreal, Unity, Godot, Bevy, Three.js, Babylon.js, PlayCanvas, Phaser, PixiJS, Defold, LÖVE, raylib, SDL, SFML, Ebitengine, Pygame, and Roblox. Do not mix incompatible APIs or versions in one skill.
 
-## 6. Prototype and vertical slice
+## 6. Mobile browser runtime
+
+- Handle orientation requests with graceful fallback and rotate-device UI.
+- Track pointer ownership, multi-touch, cancellation and lifecycle transitions.
+- Verify camera-relative movement, camera drag, safe areas, accessible icon controls and save recovery.
+- Measure physical-device frame time, memory and sustained behavior.
+
+See [Mobile Browser Game Development](../skills/mobile-web/SKILL.md).
+
+## 7. Prototype and vertical slice
 
 - Build the smallest playable loop that tests the main design risk.
 - Use temporary assets only when clearly marked as placeholders.
 - Validate controls, camera, collision, feedback, and restart flow.
 - Avoid expanding scope before the core loop is proven.
 
-## 7. Production
+## 8. Production
 
 - Implement systems incrementally with clear acceptance criteria.
 - Keep asset naming, import settings, and folder conventions consistent.
@@ -79,7 +97,7 @@ Keep separate version-aware guidance for Unreal, Unity, Godot, Bevy, Three.js, B
 - Profile before optimizing; measure the actual bottleneck.
 - Keep engine-specific guidance isolated from general design guidance.
 
-## 8. Verification and polish
+## 9. Verification and polish
 
 - Test normal, boundary, and failure cases.
 - Reproduce bugs with a minimal deterministic test where possible.
@@ -87,7 +105,7 @@ Keep separate version-aware guidance for Unreal, Unity, Godot, Bevy, Three.js, B
 - Run automated or headless checks supported by the selected engine.
 - Perform playtests and distinguish observed issues from assumptions.
 
-## 9. Build and release
+## 10. Build and release
 
 - Verify platform configuration, version, build settings, and required assets.
 - Test a clean build on the intended target.
