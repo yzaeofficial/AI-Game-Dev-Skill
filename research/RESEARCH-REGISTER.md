@@ -169,3 +169,64 @@ Look for patterns across multiple independent sources. A small number of reviews
 - **Blocked:** a specific dependency, device, permission, or missing input prevents verification.
 
 Never upgrade a status based only on confidence or familiarity.
+
+
+## 9. Phone-only device and engine research
+
+**Current project constraint:** development is performed on an Android phone only; Android is the mobile target; 2D/3D is undecided.
+
+### Official sources to review
+
+| Source | What it establishes | Caveat to record |
+|---|---|---|
+| [Godot Android editor guide](https://docs.godotengine.org/en/stable/tutorials/editor/using_the_android_editor.html) | Android editor can create, develop, and export 2D/3D projects | Early access; phone UX and editor limitations; confirm current stable release |
+| [Godot Android build environment announcement](https://godotengine.org/article/gabe-stable-release/) | GABE companion app adds Gradle build support and on-device APK/AAB export | Confirm app availability, compatibility, permissions, and workflow on the actual device |
+| [Godot system requirements](https://docs.godotengine.org/en/stable/about/system_requirements.html) | Lists editor requirements and recommended mobile device capabilities | Requirements change; compare against exact phone chipset, GPU, Android version, and RAM |
+| [GDevelop Android app](https://play.google.com/store/apps/details?id=io.gdevelop.ide) | Advertises creating games directly on Android with visual events and touch support | Independently test export limits, offline workflow, project portability, and plan restrictions |
+| [Unity editor requirements](https://docs.unity.com/en-us/engine/6000.7/manual/get-started/install-and-upgrade/getting-started-installing-unity/system-requirements) | Unity Editor development requirements are desktop OS based | Defer until a desktop or suitable remote environment exists |
+| [Termux](https://termux.dev/en/) | Android terminal environment for command-line learning | Verify package availability and toolchain compatibility; not a full game engine |
+
+### Device audit record
+
+- Phone make/model:
+- Android version:
+- Chipset/SoC:
+- GPU:
+- Physical RAM:
+- Extended/virtual RAM (record separately):
+- Free internal storage:
+- Screen resolution and refresh rate:
+- Bluetooth keyboard/mouse available:
+- Godot Android editor version:
+- GABE version/status:
+- GDevelop app version:
+
+Do not infer hardware capability from a device marketing name alone. Record the exact values visible in Android settings or reliable device information.
+
+### Controlled phone-only comparison
+
+Use the same tiny 2D loop in Godot and GDevelop:
+- Move a player object.
+- Collect one item.
+- Avoid one simple obstacle.
+- Show a completion state and restart.
+- Provide touch input.
+- Export and install an Android package if the workflow supports it.
+
+Record editor stability and responsiveness separately from exported runtime performance. Keep the project small so that storage, heat, and memory pressure remain manageable.
+
+### Test results
+
+| Test | Godot Android | GDevelop Android |
+|---|---|---|
+| Project created on phone | Not tested | Not tested |
+| Editing workflow usable | Not tested | Not tested |
+| Basic 2D loop works | Not tested | Not tested |
+| Project reopens correctly | Not tested | Not tested |
+| Android package exported | Not tested | Not tested |
+| Package installs and launches | Not tested | Not tested |
+| Touch controls verified | Not tested | Not tested |
+| Runtime performance recorded | Not tested | Not tested |
+| Project can be version-controlled | Not tested | Not tested |
+
+Do not mark these rows complete until evidence is collected from the actual phone.
