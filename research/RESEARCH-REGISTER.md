@@ -55,6 +55,22 @@ These repositories are useful for discovering specialist workflows. Inspect each
 | https://github.com/ndragun92/gamedev-craft | Concept and vertical-slice planning | Practical deliverables, scope control, playtest methods |
 | https://github.com/Yuki001/game-dev-skills | Game design and production references | Completeness, actionable steps, versioning, license |
 
+### Reviewed cross-engine AI skill collection
+
+| Source | Reviewed revision | Review scope | Outcome |
+|---|---|---|---|
+| [gamedev-skills/awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills) | `2edd54a2af7234030770e862b155057df79988be` | All 16 cross-engine discipline `SKILL.md` files under `skills/disciplines/`: AI/behavior trees, audio, camera, asset creation, dialogue, game feel, UI/UX, visuals, input, level design, performance, physics, procedural generation, saves, shaders. | Useful engineering patterns were synthesized into original local guides. No upstream skill files or code copied. Upstream repository declares Apache-2.0. |
+| [hbilal9/godot-ai-skills](https://github.com/hbilal9/godot-ai-skills) | `4770a8baf392bbf0437536e23e3701f66f659d7c` | README, license, tree, and selected Godot director, gameplay systems, UI, debug profiler, QA/release, and multiplayer skill files. | Useful Godot-specific verification and workflow ideas cross-checked; local guides remain engine-neutral. Upstream repository declares MIT. |
+
+### Official documentation cross-checks
+
+- Godot high-level multiplayer and security guidance: https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html
+- Unreal networking overview and replication: https://dev.epicgames.com/documentation/en-us/unreal-engine/networking-overview-for-unreal-engine
+- Unreal behavior trees: https://dev.epicgames.com/documentation/en-us/unreal-engine/behavior-tree-in-unreal-engine-overview
+- Godot fixed-step physics interpolation: https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html
+- Godot CPU profiling and performance: https://docs.godotengine.org/en/latest/tutorials/performance/cpu_optimization.html
+- Official engine documentation is authoritative for engine APIs; the local cross-engine guides describe transferable concepts and must be paired with the target engine's current documentation.
+
 ## 4. Engine experiment record
 
 Create one copy of this section for each experiment.

@@ -57,6 +57,36 @@ See [Game Environment Art](../skills/environment-art/SKILL.md).
 - Prefer deterministic, testable gameplay logic when practical.
 - Document dependencies, versions, and platform assumptions.
 
+## 3A. Core gameplay systems
+
+- Structure state ownership, simulation, presentation, and lifecycle.
+- Build NPC perception, decisions, navigation, and steering as separate layers.
+- Use named input actions across keyboard, controller, and touch.
+- Tune cameras, physics, and animation with explicit update-order contracts.
+- Design responsive UI and accessible feedback.
+- Build audio routing and asset pipelines with provenance records.
+
+See the [gameplay architecture](../skills/architecture/GAMEPLAY-ARCHITECTURE.md), [game AI](../skills/ai/GAME-AI.md), [input systems](../skills/input/INPUT-SYSTEMS.md), [camera systems](../skills/camera/CAMERA-SYSTEMS.md), [physics tuning](../skills/physics/PHYSICS-TUNING.md), [animation systems](../skills/animation/ANIMATION-SYSTEMS.md), [game UI/UX](../skills/ui-ux/GAME-UI-UX.md), [game feel](../skills/feel/GAME-FEEL.md), and [game audio design](../skills/audio/GAME-AUDIO-DESIGN.md) guides.
+
+## 3B. Content and persistence
+
+- Build levels from measured player capabilities and validate progression gates.
+- Use seeded procedural generation and structural validity checks.
+- Persist stable game data with atomic writes and versioned migrations.
+- Add branching dialogue only when the game's narrative needs it.
+- Track source and license information for every shipped asset.
+
+See [level design](../skills/level-design/LEVEL-DESIGN.md), [procedural generation](../skills/procedural/PROCEDURAL-GENERATION.md), [save systems](../skills/save/SAVE-SYSTEMS.md), [dialogue systems](../skills/narrative/DIALOGUE-SYSTEMS.md), and [game asset production](../skills/assets/GAME-ASSET-PRODUCTION.md).
+
+## 3C. Rendering, networking, and production quality
+
+- Write shaders against the target rendering backend and verify on device.
+- Measure CPU, GPU, memory, loading, and frame pacing before optimization.
+- Design multiplayer authority and replication before adding network-dependent gameplay.
+- Gate releases on automated tests, runtime smoke tests, clean exports, and target-device checks.
+
+See [shader programming](../skills/shaders/SHADER-PROGRAMMING.md), [performance optimization](../skills/performance/PERFORMANCE-OPTIMIZATION.md), [multiplayer networking](../skills/networking/MULTIPLAYER-NETWORKING.md), and [game QA and release](../skills/qa/GAME-QA-AND-RELEASE.md).
+
 ## 4. Programming language coverage
 
 See [Programming Language Skill Map](../skills/languages/PROGRAMMING-LANGUAGE-MAP.md).
