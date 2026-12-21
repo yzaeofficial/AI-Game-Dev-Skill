@@ -28,6 +28,16 @@ See [Evidence-driven Game Debugging](../skills/debugging/SKILL.md).
 - Plan playtests with observable questions and measurable outcomes.
 - Review game feel: responsiveness, readability, timing, feedback, and consistency.
 
+## 2A. Character and asset development
+
+- Define character identity, gameplay role, silhouette, and camera-distance readability.
+- Model and texture with clean topology, scale, material, and export contracts.
+- Rig and test deformation at all major joints and attachment points.
+- Produce required locomotion and interaction clips; validate loops, foot contact, and transitions.
+- Integrate with the existing engine controller and verify on target hardware.
+
+See [Game Character Development](../skills/characters/SKILL.md).
+
 ## 3. Architecture and foundations
 
 - Choose an engine/framework based on project constraints.
