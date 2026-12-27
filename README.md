@@ -28,6 +28,9 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 
 - [Browser Game Director](skills/browser-game-director/SKILL.md)
 - [Browser Engine Selection](skills/browser-engine-selection/SKILL.md)
+- [Browser Engine Portfolio](skills/browser-engine-portfolio/SKILL.md) — compares Babylon.js, Three.js, PlayCanvas, Phaser, Unity Web, and Godot Web.
+- [Three.js Browser Engineering](skills/browser-threejs/SKILL.md)
+- [PlayCanvas Browser Engineering](skills/browser-playcanvas/SKILL.md)
 - [Babylon.js Foundation](skills/browser-3d-foundation/SKILL.md)
 - [Realistic Browser Rendering](skills/realistic-browser-rendering/SKILL.md)
 - [Browser Physics and Character Control](skills/browser-physics-character/SKILL.md)
