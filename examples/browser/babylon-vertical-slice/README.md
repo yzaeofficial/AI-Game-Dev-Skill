@@ -42,10 +42,11 @@ Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump,
 - `npm test`: **PASS** (4 Node tests) in GitHub Actions.
 - `npm run build`: **PASS** in GitHub Actions.
 - TypeScript typecheck: **NOT CONFIGURED** (the sample is JavaScript).
+- Bundle warning: Vite reported a main JavaScript chunk of approximately **1.64 MB (417.42 KB gzip)**. This is a known optimization task; do not treat this sample as mobile-payload optimized.
 - Browser smoke test: **NOT RUN**.
 - Android Chrome / iOS Safari physical-device test: **NOT RUN**.
 
-CI evidence: [run #52082421948](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52082421948), head commit `1f344f368fdc3fa8be5effbae16b357e3ff2b86f`. The workflow ran dependency installation, unit tests, and production build successfully. The current branch contains subsequent documentation-only commits; the sample source has not changed since this passing run.
+CI evidence: [run #52082421948](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52082421948), head commit `1f344f368fdc3fa8be5effbae16b357e3ff2b86f`. The workflow ran dependency installation, unit tests, and production build successfully. The main bundle warning remains open. A subsequent workflow run is triggered by the latest sample documentation and workflow changes.
 
 ## Official references
 
