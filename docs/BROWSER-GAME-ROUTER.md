@@ -6,6 +6,9 @@ Use this router after [Browser Game Director](../skills/browser-game-director/SK
 |---|---|
 | Brief is vague; needs scope and milestones | browser-game-director, browser-engine-selection, design, gameplay-architecture |
 | New Babylon.js 3D project | browser-3d-foundation, browser-engine-selection, browser-game-director |
+| Existing Three.js project or custom renderer | browser-threejs, browser-engine-portfolio, browser-qa-release |
+| PlayCanvas Editor or code-first project | browser-playcanvas, browser-engine-portfolio, browser-qa-release |
+| Choosing between browser engines / considering 2D | browser-engine-portfolio, browser-engine-selection, browser-game-director |
 | Realistic visuals, lighting, PBR, shadows | realistic-browser-rendering, environment-art, shaders, performance-optimization |
 | Player movement, gravity, collisions, camera | browser-physics-character, input-systems, camera-systems, physics-tuning |
 | GLB, textures, compression, AI-generated assets | browser-asset-pipeline, game-asset-production, characters |
