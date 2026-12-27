@@ -308,3 +308,18 @@ The repository includes `examples/browser/babylon-vertical-slice` with pinned di
 ### Browser engine comparison policy
 
 The engine choice is a project decision. Babylon.js is the selected initial path because it provides integrated browser 3D systems. Three.js remains appropriate when a project needs a lower-level rendering foundation; PlayCanvas when editor workflow and collaboration are key; Phaser for 2D. Unity Web and Godot Web require exact-version export and mobile-browser feasibility checks. Do not infer engine performance from marketing material or desktop-only tests.
+
+### Alternative browser engine snapshot (2026-12-27)
+
+- **Three.js:** npm latest tag observed at **0.188.0**, MIT. Its WebGLRenderer uses WebGL 2 (WebGL 1 removed since r163). WebGPURenderer is designed as a universal renderer with WebGL 2 fallback, but renderer/material feature compatibility must be tested for the exact version.
+  - https://www.npmjs.com/package/three
+  - https://threejs.org/docs/pages/WebGLRenderer
+  - https://threejs.org/manual/pages/webgpurenderer
+  - https://threejs.org/license/
+- **PlayCanvas Engine:** npm latest stable tag observed at **2.25.0**, MIT. Official docs describe WebGL 2 as the default backend and WebGPU as opt-in with WebGL 2 fallback. The published browser matrix is a minimum compatibility statement, not a performance guarantee.
+  - https://www.npmjs.com/package/playcanvas
+  - https://developer.playcanvas.com/user-manual/engine/versioning/
+  - https://developer.playcanvas.com/user-manual/engine/supported-browsers/
+  - https://developer.playcanvas.com/user-manual/graphics/
+
+No Three.js or PlayCanvas example is included or marked verified. The selected primary implementation remains Babylon.js; the additional guides are version-aware architecture adapters only.
