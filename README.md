@@ -6,6 +6,8 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 
 ## Start here
 
+- [Browser game workflow router](docs/BROWSER-GAME-ROUTER.md) — routes browser-game tasks to focused specialist skills.
+- [Babylon.js browser vertical slice](examples/browser/babylon-vertical-slice/README.md) — pinned Babylon/Havok reference sample with CI checks and explicit verification status.
 - [PC and mobile game project plan](docs/PROJECT-PLANNING.md) — discovery, engine experiments, concept selection, vertical-slice criteria, and risks.
 - [Game project research register](research/RESEARCH-REGISTER.md) — official technical sources, AI-skill research leads, and experiment templates.
 
@@ -21,6 +23,18 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 - [Skill catalog](CATALOG.md) — curated AI-skill repositories and technical references.
 - [Skill map](docs/SKILL-MAP.md) — development lifecycle and planned coverage.
 - [Sourcing and quality policy](docs/INTEGRATION-POLICY.md) — licensing, provenance, quality, and maintenance rules.
+
+## Browser game skills
+
+- [Browser Game Director](skills/browser-game-director/SKILL.md)
+- [Browser Engine Selection](skills/browser-engine-selection/SKILL.md)
+- [Babylon.js Foundation](skills/browser-3d-foundation/SKILL.md)
+- [Realistic Browser Rendering](skills/realistic-browser-rendering/SKILL.md)
+- [Browser Physics and Character Control](skills/browser-physics-character/SKILL.md)
+- [Browser Asset Pipeline](skills/browser-asset-pipeline/SKILL.md)
+- [Mobile Browser Budget](skills/mobile-browser-budget/SKILL.md)
+- [Browser QA and Release](skills/browser-qa-release/SKILL.md)
+- [Browser Multiplayer](skills/browser-multiplayer/SKILL.md)
 
 ## Core development skills
 
@@ -50,6 +64,6 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 
 ## Repository status
 
-The repository contains an original debugging workflow, a modern C++ skill, language and engine maps, and a curated catalog of external AI-skill research. These materials are a foundation, not proof of hands-on mastery across every language or engine. Practical examples and version-specific skills must be built and tested before being marked verified.
+The repository contains cross-engine game-development guidance, browser-game specialist skills, a pinned Babylon.js reference slice, an original debugging workflow, modern C++ guidance, language and engine maps, and curated external AI-skill research. These materials are a foundation, not proof of hands-on mastery across every language or engine. Practical examples and version-specific skills must be built and tested before being marked verified.
 
 Third-party skill files will only be imported when their license permits it. Otherwise, this repository links to the source and provides original guidance.
