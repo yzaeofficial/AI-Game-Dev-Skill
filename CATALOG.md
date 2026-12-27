@@ -9,6 +9,22 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 | [PC and mobile game project plan](docs/PROJECT-PLANNING.md) | Project phases, engine evaluation, concept selection, cross-platform constraints, risks, and acceptance criteria. |
 | [Game project research register](research/RESEARCH-REGISTER.md) | Source register, engine experiment template, player research template, concept brief, and decision log. |
 
+## Browser game workflow and reference implementation
+
+| Skill / guide | Purpose |
+|---|---|
+| [Browser Game Director](skills/browser-game-director/SKILL.md) | Brief intake, scope, specialist routing, implementation gates, and release reporting. |
+| [Browser Engine Selection](skills/browser-engine-selection/SKILL.md) | Evidence-based selection of Babylon.js, Three.js, PlayCanvas, Phaser, Unity Web, and Godot Web. |
+| [Browser 3D Foundation](skills/browser-3d-foundation/SKILL.md) | Babylon.js app structure, lifecycle, renderer selection, input, and asset loading. |
+| [Realistic Browser Rendering](skills/realistic-browser-rendering/SKILL.md) | PBR, IBL, lighting, shadows, quality tiers, and visual acceptance. |
+| [Browser Physics and Character Control](skills/browser-physics-character/SKILL.md) | Physics V2/Havok, capsule controller, camera-relative movement, and collision verification. |
+| [Browser Asset Pipeline](skills/browser-asset-pipeline/SKILL.md) | Licensed glTF/GLB, texture/geometry compression, and validation manifests. |
+| [Mobile Browser Budget](skills/mobile-browser-budget/SKILL.md) | Real-device compatibility, touch, lifecycle, performance, and memory measurement. |
+| [Browser QA and Release](skills/browser-qa-release/SKILL.md) | Test pyramid, browser smoke tests, deployment verification, and release evidence. |
+| [Browser Multiplayer](skills/browser-multiplayer/SKILL.md) | Authoritative multiplayer architecture, transport, resilience, and security. |
+| [Browser Game Skill Router](docs/BROWSER-GAME-ROUTER.md) | Routes tasks to the smallest useful set of skills. |
+| [Babylon.js Browser Vertical Slice](examples/browser/babylon-vertical-slice/README.md) | Small playable sample with pinned dependencies and a CI workflow; runtime verification pending. |
+
 ## Skills maintained in this repository
 
 | Skill / guide | Purpose |
