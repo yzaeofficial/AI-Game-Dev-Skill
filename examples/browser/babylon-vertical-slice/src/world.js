@@ -9,11 +9,13 @@ import { StandardMaterial } from "@babylonjs/core/Materials/standardMaterial";
 import { Scene } from "@babylonjs/core/scene";
 import { PhysicsShapeType } from "@babylonjs/core/Physics/v2/IPhysicsEnginePlugin";
 import { PhysicsAggregate } from "@babylonjs/core/Physics/v2/physicsAggregate";
-import { PhysicsCharacterController, CharacterSupportedState } from "@babylonjs/core/Physics/v2/characterController";
+import { PhysicsCharacterController } from "@babylonjs/core/Physics/v2/characterController";
 import { normalizeMovement, clampDeltaSeconds } from "./movement.mjs";
 
 const gravity = new Vector3(0, -9.81, 0);
 const down = new Vector3(0, -1, 0);
+// CharacterSupportedState.SUPPORTED is the third value in Babylon 9.40.0 (UNSUPPORTED=0, SLIDING=1, SUPPORTED=2).
+const CHARACTER_SUPPORTED = 2;
 const fragmentsAt = [
   new Vector3(-5, 1.15, 4),
   new Vector3(5, 1.15, 3),
@@ -28,7 +30,7 @@ function makePbr(scene, name, color, metallic, roughness) {
   return material;
 }
 
-function createInput(canvas) {
+function createInput() {
   const keys = new Set();
   const joystick = document.querySelector("#joystick");
   const stick = document.querySelector("#stick");
@@ -39,6 +41,7 @@ function createInput(canvas) {
 
   const onKeyDown = (event) => {
     if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(event.key)) event.preventDefault();
+    if (event.key === " " && !event.repeat) jumpQueued = true;
     keys.add(event.key.toLowerCase());
   };
   const onKeyUp = (event) => keys.delete(event.key.toLowerCase());
@@ -107,7 +110,7 @@ function createInput(canvas) {
       return normalizeMovement(x, y);
     },
     consumeJump() {
-      const pressed = jumpQueued || keys.has(" ");
+      const pressed = jumpQueued;
       jumpQueued = false;
       return pressed;
     },
@@ -183,7 +186,7 @@ export async function createGame(engine, canvas, physicsPlugin) {
     return mesh;
   });
 
-  const input = createInput(canvas);
+  const input = createInput();
   const counter = document.querySelector("#counter");
   const message = document.querySelector("#message");
   let collected = 0;
@@ -207,7 +210,7 @@ export async function createGame(engine, canvas, physicsPlugin) {
     velocity.x = desired.x * 4.6;
     velocity.z = desired.z * 4.6;
 
-    if (input.consumeJump() && support.supportedState === CharacterSupportedState.SUPPORTED) {
+    if (input.consumeJump() && support.supportedState === CHARACTER_SUPPORTED) {
       velocity.y = 6.2;
     }
     controller.setVelocity(velocity);
