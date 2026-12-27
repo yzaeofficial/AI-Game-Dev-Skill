@@ -77,6 +77,16 @@ Avoid listing guesses as facts. Prefer 2–4 useful hypotheses over a long unran
 - Check resource disposal and ownership for geometries, materials, textures, render targets, skeletons, mixers, controls, listeners, and workers.
 - Never mix WebGL-only and WebGPU-only APIs. Confirm exact installed Three.js version and consult version-matched docs.
 
+### Babylon.js / WebGL / WebGPU
+
+- Record the exact `@babylonjs/core`, loaders, physics plugin, and WASM package versions.
+- Classify startup failures: canvas absent, engine creation failure, adapter/context failure, scene not ready, asset import failure, or render loop not running.
+- Inspect Babylon console diagnostics, engine capabilities, active camera, scene readiness, shader compilation, and failed network requests.
+- For WebGPU, inspect asynchronous engine initialization, adapter/device acquisition, validation errors, device loss, and fallback behavior. Do not assume an existing scene can switch render backends after resource creation.
+- For glTF, verify loader registration, file URL, MIME/CORS, decoder/transcoder configuration, imported root transforms, materials, skeletons, animation groups, and disposal.
+- For Physics V2/Havok, record plugin initialization, WASM fetch/compile errors, SIMD availability, body/shape types, collision filters, timestep, and controller support/velocity state.
+- Keep a minimal scene that separates renderer, asset, physics, and input failures. Do not change several layers at once.
+
 ### Game simulation / gameplay
 
 - Record the exact input sequence, frame/tick, state before and after, random seed, and relevant entity transforms.
