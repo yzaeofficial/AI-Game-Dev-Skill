@@ -55,6 +55,9 @@ For browser 3D, compare Babylon.js, Three.js, and PlayCanvas with the same repre
 
 - [Browser Game Skill Router](../../docs/BROWSER-GAME-ROUTER.md)
 - [Browser Engine Selection](../browser-engine-selection/SKILL.md)
+- [Browser Engine Portfolio](../browser-engine-portfolio/SKILL.md)
+- [Three.js Browser Engineering](../browser-threejs/SKILL.md)
+- [PlayCanvas Browser Engineering](../browser-playcanvas/SKILL.md)
 - [Babylon.js Browser Vertical Slice](../../examples/browser/babylon-vertical-slice/README.md)
 
 The Babylon.js package and API snapshot is recorded in the browser skills and example README. Recheck official release notes and npm metadata before new work or upgrades.
