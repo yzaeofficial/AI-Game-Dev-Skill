@@ -277,3 +277,34 @@ Sources:
 - https://godotengine.org/article/gabe-stable-release/
 
 Do not mark compatibility as verified until the editor starts, a project runs, and an exported APK installs and launches.
+
+
+## 11. Browser 3D engine and Babylon.js version snapshot (2026-12-27)
+
+### Selected reference path
+
+Babylon.js is the selected first implementation path for browser 3D. The official release page showed 9.40.0 (released 2026-12-14) as the latest stable release observed on this review date. npm metadata showed matching `@babylonjs/core` and `@babylonjs/loaders` packages at 9.40.0 (Apache-2.0). `@babylonjs/havok` is independently versioned; npm metadata showed 1.3.14 (MIT). Pin matching core/loaders versions and the Havok version independently. These are dated observations, not future upgrade guidance.
+
+### Verified official source observations
+
+| Topic | Source | Finding / caveat |
+|---|---|---|
+| Babylon release | https://github.com/BabylonJS/Babylon.js/releases | 9.40.0 shown as latest; release date 2026-12-14. |
+| Core package | https://www.npmjs.com/package/@babylonjs/core | 9.40.0; Apache-2.0. |
+| Loader package | https://www.npmjs.com/package/@babylonjs/loaders | 9.40.0; Apache-2.0; glTF loader is registered by importing the loader package. |
+| Havok package | https://www.npmjs.com/package/@babylonjs/havok | 1.3.14; MIT; WASM physics package is separately versioned. |
+| Physics architecture | https://doc.babylonjs.com/features/featuresDeepDive/physics | Babylon documentation recommends Physics V2 over legacy V1; Havok is the documented built-in modern integration. |
+| Character controller | https://doc.babylonjs.com/features/featuresDeepDive/physics/characterController | Documents `PhysicsCharacterController`, `checkSupport`, `setVelocity`, `integrate`, and `getPosition`. |
+| Havok browser constraint | https://doc.babylonjs.com/features/featuresDeepDive/physics/havokPlugin/ | WebAssembly SIMD is required; docs state unsupported on iOS earlier than 16.4. Later iOS/browser combinations still require physical validation. |
+| WebGPU | https://doc.babylonjs.com/setup/support/webGPU | WebGPU and WebGL are maintained side-by-side; WebGPU initialization is asynchronous and support is device/browser dependent. |
+| PBR | https://doc.babylonjs.com/features/featuresDeepDive/materials/using/introToPBR | glTF metallic-roughness convention is recommended. |
+| Environment lighting | https://doc.babylonjs.com/features/featuresDeepDive/materials/using/HDREnvironment/ | Prefiltered .env/.dds environment textures are recommended for runtime efficiency. |
+| glTF loading | https://doc.babylonjs.com/features/featuresDeepDive/importers/glTF | Use `@babylonjs/loaders`; compression extensions require matching decoder/transcoder setup. |
+
+### Sample implementation status
+
+The repository includes `examples/browser/babylon-vertical-slice` with pinned direct dependencies, a capsule character controller, a simple collectible loop, keyboard/touch input, Node unit tests, and a GitHub Actions build workflow. Source was authored against the official API references above. Until the workflow runs successfully and browser/device tests are performed, this is **NOT VERIFIED** as a runnable browser game. No Android Chrome or iOS Safari hardware benchmark is claimed.
+
+### Browser engine comparison policy
+
+The engine choice is a project decision. Babylon.js is the selected initial path because it provides integrated browser 3D systems. Three.js remains appropriate when a project needs a lower-level rendering foundation; PlayCanvas when editor workflow and collaboration are key; Phaser for 2D. Unity Web and Godot Web require exact-version export and mobile-browser feasibility checks. Do not infer engine performance from marketing material or desktop-only tests.
