@@ -14,7 +14,10 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 | Skill / guide | Purpose |
 |---|---|
 | [Browser Game Director](skills/browser-game-director/SKILL.md) | Brief intake, scope, specialist routing, implementation gates, and release reporting. |
-| [Browser Engine Selection](skills/browser-engine-selection/SKILL.md) | Evidence-based selection of Babylon.js, Three.js, PlayCanvas, Phaser, Unity Web, and Godot Web. |
+| [Browser Engine Selection](skills/browser-engine-selection/SKILL.md) | Evidence-based selection of browser engines. |
+| [Browser Engine Portfolio](skills/browser-engine-portfolio/SKILL.md) | Cross-engine comparison and migration planning for Babylon.js, Three.js, PlayCanvas, Phaser, Unity Web, and Godot Web. |
+| [Three.js Browser Engineering](skills/browser-threejs/SKILL.md) | Three.js rendering foundation, renderer backends, and required game-system ownership. |
+| [PlayCanvas Browser Engineering](skills/browser-playcanvas/SKILL.md) | Editor/code-first workflow, renderer backends, browser constraints, and lifecycle. |
 | [Browser 3D Foundation](skills/browser-3d-foundation/SKILL.md) | Babylon.js app structure, lifecycle, renderer selection, input, and asset loading. |
 | [Realistic Browser Rendering](skills/realistic-browser-rendering/SKILL.md) | PBR, IBL, lighting, shadows, quality tiers, and visual acceptance. |
 | [Browser Physics and Character Control](skills/browser-physics-character/SKILL.md) | Physics V2/Havok, capsule controller, camera-relative movement, and collision verification. |
