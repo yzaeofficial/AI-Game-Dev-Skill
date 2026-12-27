@@ -32,16 +32,20 @@ Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump,
 - WebGL renderer path only. WebGPU is documented as an optional future experiment, not enabled here.
 - Havok WASM requires WebAssembly SIMD. Babylon's documentation states that iOS versions earlier than 16.4 do not support the required SIMD feature; later versions still require actual browser/device validation.
 - No save system, audio, networking, combat, or production deployment.
-- The example has not been run in a browser or on a physical Android/iPhone device in this repository task. A successful source review is not a runtime pass.
+- The sample has passed its Node unit tests and Vite production build in GitHub Actions. It has not been run in a browser or on a physical Android/iPhone device; CI success is not a gameplay or device pass.
 - No package lockfile is included yet. Generate and commit one after a clean install before treating the dependency graph as reproducible.
 
 ## Verification status
 
 - Source/API review against Babylon's official 9.40.0-era documentation: **REVIEWED**.
-- Node unit tests: **NOT RUN** in this task.
-- Dependency install, typecheck, production build: **NOT RUN** in this task.
+- `npm install --no-audit --no-fund`: **PASS** in GitHub Actions.
+- `npm test`: **PASS** (4 Node tests) in GitHub Actions.
+- `npm run build`: **PASS** in GitHub Actions.
+- TypeScript typecheck: **NOT CONFIGURED** (the sample is JavaScript).
 - Browser smoke test: **NOT RUN**.
 - Android Chrome / iOS Safari physical-device test: **NOT RUN**.
+
+CI evidence: [run #52082421948](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52082421948), head commit `1f344f368fdc3fa8be5effbae16b357e3ff2b86f`. The workflow ran dependency installation, unit tests, and production build successfully. The current branch contains subsequent documentation-only commits; the sample source has not changed since this passing run.
 
 ## Official references
 
