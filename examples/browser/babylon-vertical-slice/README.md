@@ -1,0 +1,55 @@
+# Babylon.js Browser Vertical Slice
+
+A deliberately small, source-only third-person exploration sample. The player collects three luminous fragments in a compact courtyard. It demonstrates a Babylon.js 9.40.0 application shell, Physics V2/Havok capsule movement, PBR materials, a follow/orbit camera, keyboard input, touch joystick, jump action, and a production build.
+
+## Version and license snapshot (reviewed 2026-12-27)
+
+| Package | Version | License |
+|---|---:|---|
+| `@babylonjs/core` | 9.40.0 | Apache-2.0 |
+| `@babylonjs/loaders` | 9.40.0 | Apache-2.0 |
+| `@babylonjs/havok` | 1.3.14 | MIT |
+| `vite` | 6.3.6 | MIT |
+
+Babylon 9.40.0 is the latest stable release observed on the official release page for this review date (released 2026-12-14). Havok is independently versioned. Recheck all package versions before upgrading.
+
+## Run
+
+Requires Node.js 20+ and npm.
+
+```sh
+npm install
+npm test
+npm run build
+npm run dev
+```
+
+Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump, drag to orbit. Touch: use the left joystick and the Jump button; drag the scene to orbit.
+
+## Scope and limitations
+
+- Procedural primitive geometry only; no third-party art assets or asset-license assumptions.
+- WebGL renderer path only. WebGPU is documented as an optional future experiment, not enabled here.
+- Havok WASM requires WebAssembly SIMD. Babylon's documentation states that iOS versions earlier than 16.4 do not support the required SIMD feature; later versions still require actual browser/device validation.
+- No save system, audio, networking, combat, or production deployment.
+- The example has not been run in a browser or on a physical Android/iPhone device in this repository task. A successful source review is not a runtime pass.
+- No package lockfile is included yet. Generate and commit one after a clean install before treating the dependency graph as reproducible.
+
+## Verification status
+
+- Source/API review against Babylon's official 9.40.0-era documentation: **REVIEWED**.
+- Node unit tests: **NOT RUN** in this task.
+- Dependency install, typecheck, production build: **NOT RUN** in this task.
+- Browser smoke test: **NOT RUN**.
+- Android Chrome / iOS Safari physical-device test: **NOT RUN**.
+
+## Official references
+
+- https://github.com/BabylonJS/Babylon.js/releases
+- https://www.npmjs.com/package/@babylonjs/core
+- https://www.npmjs.com/package/@babylonjs/loaders
+- https://www.npmjs.com/package/@babylonjs/havok
+- https://doc.babylonjs.com/features/featuresDeepDive/physics/characterController
+- https://doc.babylonjs.com/features/featuresDeepDive/physics/havokPlugin/
+- https://doc.babylonjs.com/features/featuresDeepDive/materials/using/introToPBR
+- https://doc.babylonjs.com/features/featuresDeepDive/materials/using/HDREnvironment/
