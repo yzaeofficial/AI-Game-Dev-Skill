@@ -47,3 +47,14 @@ Three.js is one option, not the default for every game. Select the engine from p
 - [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) — broad agent skill collection with game-development and Unreal-specific workflows.
 
 These are discovery references. Inspect current content, version targets, licenses, and upstream revisions before importing.
+
+
+## Browser-first game engines (2026-12-27 review)
+
+For browser 3D, compare Babylon.js, Three.js, and PlayCanvas with the same representative vertical slice. Babylon.js is the current repository's first reference path, not a universal engine mandate. Use Phaser or another focused 2D engine when the concept does not require 3D. Treat Unity Web and Godot Web as project-specific candidates whose export size, platform support, licensing, and mobile browser constraints must be checked against the exact engine release.
+
+- [Browser Game Skill Router](../../docs/BROWSER-GAME-ROUTER.md)
+- [Browser Engine Selection](../browser-engine-selection/SKILL.md)
+- [Babylon.js Browser Vertical Slice](../../examples/browser/babylon-vertical-slice/README.md)
+
+The Babylon.js package and API snapshot is recorded in the browser skills and example README. Recheck official release notes and npm metadata before new work or upgrades.
