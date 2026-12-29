@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("keeps the first page lightweight and starts the 3D game on demand", async ({ page }) => {
+test("keeps the first page lightweight and starts the 3D game on demand", async ({ page }, testInfo) => {
   const pageErrors = [];
   const consoleErrors = [];
   const wasmResponses = [];
@@ -57,4 +57,8 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
   expect(webglReady).toBe(true);
   expect(wasmResponses).toEqual([{ status: 200, contentType: "application/wasm" }]);
   expect(pageErrors).toEqual([]);
+  await testInfo.attach("gameplay-screenshot", {
+    body: await page.screenshot({ fullPage: false }),
+    contentType: "image/png"
+  });
 });
