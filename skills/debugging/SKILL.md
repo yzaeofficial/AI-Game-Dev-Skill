@@ -85,6 +85,8 @@ Avoid listing guesses as facts. Prefer 2–4 useful hypotheses over a long unran
 - For WebGPU, inspect asynchronous engine initialization, adapter/device acquisition, validation errors, device loss, and fallback behavior. Do not assume an existing scene can switch render backends after resource creation.
 - For glTF, verify loader registration, file URL, MIME/CORS, decoder/transcoder configuration, imported root transforms, materials, skeletons, animation groups, and disposal.
 - For Physics V2/Havok, record plugin initialization, WASM fetch/compile errors, SIMD availability, body/shape types, collision filters, timestep, and controller support/velocity state.
+- If `PhysicsShape` throws `No Physics Engine available` in a deep-import build, verify that `@babylonjs/core/Physics/joinedPhysicsEngineComponent` and `@babylonjs/core/Physics/v2/physicsEngineComponent` are registered before creating bodies.
+- If Havok reports an invalid WASM magic word or an HTML MIME type, inspect the `.wasm` network response. A 200 response can still be the SPA HTML fallback. With Vite, import `@babylonjs/havok/lib/esm/HavokPhysics.wasm?url` and pass the resulting URL through Havok's `locateFile` option.
 - Keep a minimal scene that separates renderer, asset, physics, and input failures. Do not change several layers at once.
 
 ### Game simulation / gameplay
