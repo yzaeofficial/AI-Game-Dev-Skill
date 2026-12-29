@@ -28,6 +28,7 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
   expect(initialScripts.some(url => /babylon-|game-/.test(url))).toBe(false);
 
   await page.getByRole("button", { name: "START GAME" }).click();
+  await expect(page).toHaveURL(/\/game\.html$/);
   const objective = page.locator("#objective");
   const errorPanel = page.locator("#error");
   await expect.poll(async () =>
