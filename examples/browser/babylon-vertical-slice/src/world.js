@@ -220,6 +220,8 @@ export async function createGame(engine, canvas, physicsPlugin) {
     controller.integrate(dt, support, gravity);
 
     const position = controller.getPosition();
+    canvas.dataset.playerX = position.x.toFixed(3);
+    canvas.dataset.playerZ = position.z.toFixed(3);
     player.position.copyFrom(position);
     player.position.y -= 0.02;
     if (desired.lengthSquared() > 0.02) player.rotation.y = Math.atan2(desired.x, desired.z);
