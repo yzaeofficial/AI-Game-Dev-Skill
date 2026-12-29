@@ -28,10 +28,10 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
   expect(initialScripts.some(url => /babylon-|game-/.test(url))).toBe(false);
 
   await page.getByRole("button", { name: "START GAME" }).click();
-  const gameUi = page.locator("#game-ui");
+  const objective = page.locator("#objective");
   const errorPanel = page.locator("#error");
   await expect.poll(async () =>
-    (await gameUi.isVisible()) || (await errorPanel.isVisible()),
+    (await objective.isVisible()) || (await errorPanel.isVisible()),
     { timeout: 30_000 }
   ).toBe(true);
 
@@ -43,7 +43,12 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
     ].filter(Boolean).join("\n"));
   }
 
+  await expect(objective).toBeVisible();
+  await expect(page.locator("#jump")).toBeVisible();
   await expect(page.locator("#counter")).toHaveText("0 / 3");
+  await expect.poll(async () =>
+    Number(await page.locator("#game-canvas").getAttribute("data-rendered-frames") || 0)
+  ).toBeGreaterThan(0);
   const webglReady = await page.locator("#game-canvas").evaluate(canvas => {
     const gl = canvas.getContext("webgl2");
     return Boolean(gl && !gl.isContextLost());
