@@ -30,7 +30,7 @@ Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump,
 
 ## Scope and limitations
 
-- Procedural primitive geometry only; no third-party art assets or asset-license assumptions.
+- Procedural primitive blockout geometry only; no finished realistic character/environment art, third-party art assets, or asset-license assumptions.
 - WebGL renderer path only. WebGPU is documented as an optional future experiment, not enabled here.
 - Havok WASM requires WebAssembly SIMD. Babylon's documentation states that iOS versions earlier than 16.4 do not support the required SIMD feature; later versions still require actual browser/device validation.
 - No save system, audio, networking, combat, or production deployment.
@@ -45,7 +45,7 @@ Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump,
 - `npm run build`: **PASS** in GitHub Actions.
 - TypeScript typecheck: **NOT CONFIGURED** (the sample is JavaScript).
 - Build output: 50 JavaScript assets totaling approximately **2.40 MB (592 KB gzip)** plus a **2.09 MB (664 KB gzip)** Havok WASM binary. The deferred game entry is about **1.61 MB (409 KB gzip)**; the landing entry is about **0.20 KB** and the landing HTML is about **1.08 KB (0.58 KB gzip)**. Vite still warns that the game entry exceeds 500 KB. The game payload and request fan-out remain optimization work; do not treat this sample as mobile-payload optimized.
-- `npm run test:e2e`: **PASS** (2 Playwright tests: desktop Chromium and Pixel 7 mobile emulation) against the Vite production preview in [run #52465940543](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52465940543).
+- `npm run test:e2e`: **PASS** (2 Playwright tests against the Vite production preview) in [run #52466741960](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52466741960). Desktop Chromium verifies keyboard movement; Pixel 7 mobile emulation verifies joystick movement. Both verify lazy page loading, Havok WASM MIME type, WebGL context, rendered frames, and no uncaught page errors. Screenshots are retained as CI artifacts.
 - Physical Android Chrome / iOS Safari: **NOT RUN**.
 
 The sample uses separate landing and game HTML entries. The landing entry does not import Babylon or Havok; clicking Start Game navigates to the game entry, which loads the runtime. Avoid manually partitioning Babylon's internal modules into arbitrary Rollup chunks: cyclic module dependencies can produce temporal-dead-zone initialization errors. CI runs unit tests, builds the production artifact, serves it with `vite preview`, then runs desktop and mobile-emulated Chromium smoke tests and retains gameplay screenshots. Physical-device tests remain outstanding.
