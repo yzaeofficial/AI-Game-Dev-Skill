@@ -2,7 +2,11 @@ import { test, expect } from "@playwright/test";
 
 test("keeps the first page lightweight and starts the 3D game on demand", async ({ page }) => {
   const pageErrors = [];
+  const consoleErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
 
   await page.goto("/");
   await expect(page).toHaveTitle(/Fragments of the Grove/);
@@ -18,9 +22,22 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
   expect(initialScripts.some(url => /babylon-|game-/.test(url))).toBe(false);
 
   await page.getByRole("button", { name: "START GAME" }).click();
-  await expect(page.locator("#game-ui")).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator("#counter")).toHaveText("0 / 3");
+  const gameUi = page.locator("#game-ui");
+  const errorPanel = page.locator("#error");
+  await expect.poll(async () =>
+    (await gameUi.isVisible()) || (await errorPanel.isVisible()),
+    { timeout: 30_000 }
+  ).toBe(true);
 
+  if (await errorPanel.isVisible()) {
+    throw new Error([
+      await errorPanel.textContent(),
+      ...pageErrors,
+      ...consoleErrors
+    ].filter(Boolean).join("\n"));
+  }
+
+  await expect(page.locator("#counter")).toHaveText("0 / 3");
   const webglReady = await page.locator("#game-canvas").evaluate(canvas => {
     const gl = canvas.getContext("webgl2");
     return Boolean(gl && !gl.isContextLost());
