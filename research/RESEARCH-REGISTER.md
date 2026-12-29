@@ -339,13 +339,13 @@ The Babylon vertical slice now has two HTML entry points:
 - `index.html`: small landing page; does not import Babylon or Havok.
 - `game.html`: loads the Babylon/Havok runtime after explicit Start Game navigation.
 
-GitHub Actions run [#52465940543](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52465940543) passed:
+GitHub Actions run [#52466741960](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52466741960) passed:
 - `npm ci --no-audit --no-fund`
 - `npm test` (4 Node tests)
 - `npm run build`
 - Playwright desktop Chromium and Pixel 7 mobile emulation (2 E2E project tests), served from Vite's production preview.
 
-The E2E assertions cover: no Babylon/game JavaScript asset requests on the landing page; navigation to `game.html`; visible gameplay HUD and jump control; at least one rendered frame; WebGL2 context not lost; Havok WASM response status 200 with `application/wasm`; and no uncaught page errors. Test screenshots are retained as CI artifacts.
+The E2E assertions cover: no Babylon/game JavaScript asset requests on the landing page; navigation to `game.html`; visible gameplay HUD and jump control; at least one rendered frame; keyboard movement on desktop; joystick movement in Pixel 7 emulation; WebGL2 context not lost; Havok WASM response status 200 with `application/wasm`; and no uncaught page errors. Desktop and mobile-emulated gameplay screenshots are retained as CI artifacts.
 
 ### Production build measurement
 Observed in the same CI build:
