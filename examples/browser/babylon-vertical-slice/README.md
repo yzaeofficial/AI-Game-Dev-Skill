@@ -44,19 +44,19 @@ Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump,
 - `npm test`: **PASS** (4 Node tests) in GitHub Actions.
 - `npm run build`: **PASS** in GitHub Actions.
 - TypeScript typecheck: **NOT CONFIGURED** (the sample is JavaScript).
-- Bundle warning: Vite reported a main JavaScript chunk of approximately **1.64 MB (417.42 KB gzip)**. This is a known optimization task; do not treat this sample as mobile-payload optimized.
-- Playwright desktop Chromium and Pixel 7 emulation: **PENDING latest CI run**.
+- Build output: 33 JavaScript chunks totaling approximately **2.41 MB (583 KB gzip)** plus a **2.09 MB (664 KB gzip)** Havok WASM binary. Largest individual JavaScript chunk is about **445 KB (102 KB gzip)**. The initial entry is about **3.63 KB (1.38 KB gzip)**; the game runtime is deferred until Start Game. The full post-start payload and request fan-out remain optimization work; do not treat this sample as mobile-payload optimized.
+- `npm run test:e2e`: **PASS** (2 Playwright tests: desktop Chromium and Pixel 7 mobile emulation) in GitHub Actions run [#52464733061](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52464733061). The test now runs against Vite's production preview server.
 - Physical Android Chrome / iOS Safari: **NOT RUN**.
 
-The sample defers Babylon/Havok imports until the user selects Start Game. The Vite build splits Babylon subsystems into cacheable chunks; the initial entry and the full deferred runtime must be measured separately. CI now includes browser automation, but browser tests are only considered verified after the corresponding Actions run passes.
+The sample defers Babylon/Havok imports until the user selects Start Game. The Vite build splits Babylon subsystems into cacheable chunks. CI runs unit tests, builds the production artifact, serves it with `vite preview`, then runs desktop and mobile-emulated Chromium smoke tests. Physical-device tests remain outstanding.
 
 ## Official references
 
 - https://github.com/BabylonJS/Babylon.js/releases
 - https://www.npmjs.com/package/@babylonjs/core
-- https://www.npmjs.com/package/@babylonjs/loaders
 - https://www.npmjs.com/package/@babylonjs/havok
 - https://doc.babylonjs.com/features/featuresDeepDive/physics/characterController
 - https://doc.babylonjs.com/features/featuresDeepDive/physics/havokPlugin/
+- https://github.com/BabylonJS/Babylon-Lite/blob/master/playground/examples/havok-physics.ts
 - https://doc.babylonjs.com/features/featuresDeepDive/materials/using/introToPBR
 - https://doc.babylonjs.com/features/featuresDeepDive/materials/using/HDREnvironment/
