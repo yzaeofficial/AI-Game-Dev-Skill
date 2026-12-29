@@ -32,11 +32,11 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
   const objective = page.locator("#objective");
   const errorPanel = page.locator("#error");
   await expect.poll(async () =>
-    (await objective.isVisible()) || (await errorPanel.isVisible()),
+    (await objective.isVisible()) || (await errorPanel.isVisible()) || pageErrors.length > 0,
     { timeout: 30_000 }
   ).toBe(true);
 
-  if (await errorPanel.isVisible()) {
+  if ((await errorPanel.isVisible()) || pageErrors.length > 0) {
     throw new Error([
       await errorPanel.textContent(),
       ...pageErrors,
