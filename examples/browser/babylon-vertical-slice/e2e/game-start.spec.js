@@ -47,9 +47,32 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
   await expect(objective).toBeVisible();
   await expect(page.locator("#jump")).toBeVisible();
   await expect(page.locator("#counter")).toHaveText("0 / 3");
+  const canvas = page.locator("#game-canvas");
   await expect.poll(async () =>
-    Number(await page.locator("#game-canvas").getAttribute("data-rendered-frames") || 0)
+    Number(await canvas.getAttribute("data-rendered-frames") || 0)
   ).toBeGreaterThan(0);
+
+  const initialX = Number(await canvas.getAttribute("data-player-x"));
+  if (testInfo.project.name === "chromium-mobile-emulation") {
+    const joystick = page.locator("#joystick");
+    const bounds = await joystick.boundingBox();
+    if (!bounds) throw new Error("Movement joystick has no visible bounds.");
+    const centerX = bounds.x + bounds.width / 2;
+    const centerY = bounds.y + bounds.height / 2;
+    await page.mouse.move(centerX, centerY);
+    await page.mouse.down();
+    await page.mouse.move(centerX + 32, centerY, { steps: 5 });
+    await page.waitForTimeout(450);
+    await page.mouse.up();
+  } else {
+    await page.keyboard.down("d");
+    await page.waitForTimeout(450);
+    await page.keyboard.up("d");
+  }
+  await expect.poll(async () =>
+    Math.abs(Number(await canvas.getAttribute("data-player-x")) - initialX)
+  ).toBeGreaterThan(0.15);
+
   const webglReady = await page.locator("#game-canvas").evaluate(canvas => {
     const gl = canvas.getContext("webgl2");
     return Boolean(gl && !gl.isContextLost());
