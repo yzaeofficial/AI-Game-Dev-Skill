@@ -3,7 +3,13 @@ import { test, expect } from "@playwright/test";
 test("keeps the first page lightweight and starts the 3D game on demand", async ({ page }) => {
   const pageErrors = [];
   const consoleErrors = [];
+  const wasmResponses = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("response", response => {
+    if (response.url().includes("HavokPhysics") && response.url().endsWith(".wasm")) {
+      wasmResponses.push({ status: response.status(), contentType: response.headers()["content-type"] });
+    }
+  });
   page.on("console", message => {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
@@ -43,5 +49,6 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
     return Boolean(gl && !gl.isContextLost());
   });
   expect(webglReady).toBe(true);
+  expect(wasmResponses).toEqual([{ status: 200, contentType: "application/wasm" }]);
   expect(pageErrors).toEqual([]);
 });
