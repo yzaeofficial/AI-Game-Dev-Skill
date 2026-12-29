@@ -1,47 +1,34 @@
-import { Engine } from "@babylonjs/core/Engines/engine";
-import { HavokPlugin } from "@babylonjs/core/Physics/v2/Plugins/havokPlugin";
-import HavokPhysics from "@babylonjs/havok";
-import { createGame } from "./world.js";
 import "./style.css";
 
 const canvas = document.querySelector("#game-canvas");
+const startButton = document.querySelector("#start-game");
+const startScreen = document.querySelector("#start-screen");
+const gameUi = document.querySelector("#game-ui");
 const errorPanel = document.querySelector("#error");
 
-async function start() {
-  if (!canvas) throw new Error("Game canvas was not found.");
+let started = false;
 
-  const engine = new Engine(canvas, true, {
-    stencil: true,
-    preserveDrawingBuffer: false,
-    powerPreference: "high-performance"
-  }, true);
+startButton?.addEventListener("click", async () => {
+  if (started) return;
+  started = true;
+  startButton.disabled = true;
+  startButton.textContent = "LOADING…";
 
   try {
-    const havokInstance = await HavokPhysics();
-    const physicsPlugin = new HavokPlugin(true, havokInstance);
-    const game = await createGame(engine, canvas, physicsPlugin);
-
-    engine.runRenderLoop(() => game.update(engine.getDeltaTime()));
-    window.addEventListener("resize", () => engine.resize(), { passive: true });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) game.clearInput();
-    });
-
-    window.addEventListener("pagehide", () => {
-      game.dispose();
-      engine.stopRenderLoop();
-      engine.dispose();
-    }, { once: true });
+    // Load the 3D engine only after an explicit start action. This keeps the
+    // first page payload small and avoids compiling physics before it is needed.
+    const { startGame } = await import("./game.js");
+    await startGame(canvas);
+    startScreen.hidden = true;
+    gameUi.hidden = false;
   } catch (error) {
-    engine.dispose();
-    throw error;
-  }
-}
-
-start().catch((error) => {
-  console.error(error);
-  if (errorPanel) {
-    errorPanel.hidden = false;
-    errorPanel.textContent = `Unable to start the game: ${error instanceof Error ? error.message : String(error)}`;
+    console.error(error);
+    started = false;
+    startButton.disabled = false;
+    startButton.textContent = "TRY AGAIN";
+    if (errorPanel) {
+      errorPanel.hidden = false;
+      errorPanel.textContent = `Unable to start the game: ${error instanceof Error ? error.message : String(error)}`;
+    }
   }
 });
