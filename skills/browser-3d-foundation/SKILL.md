@@ -8,14 +8,40 @@ engine: Babylon.js 9.40.0 reference
 # Browser 3D Foundation (Babylon.js)
 
 ## Version baseline
-Reference implementation pins `@babylonjs/core` and `@babylonjs/loaders` to 9.40.0. Babylon.js packages are Apache-2.0. Use ES modules and local npm dependencies; do not use Babylon's learning CDN as a production dependency. Recheck release tags before upgrading.
+Reference implementation pins `@babylonjs/core` to 9.40.0 and `@babylonjs/havok` independently. Babylon.js core is Apache-2.0; Havok is MIT. Add `@babylonjs/loaders` only when importing glTF/GLB. Use ES modules and local npm dependencies; do not use Babylon's learning CDN as a production dependency. Recheck release tags before upgrading.
 
 ## Repository setup
 1. Inspect the existing app and keep its framework/build system if sound.
 2. Pin Node and package manager versions where CI/deployment needs reproducibility.
-3. Install only required packages; keep core and loaders on the same Babylon.js release.
+3. Install only required packages; keep core and loaders on the same Babylon.js release when both are used.
 4. Commit the lockfile. Use deterministic install in CI.
 5. Keep engine boot, scene creation, input, gameplay state, assets, and UI in separate modules.
+
+## Modular physics registration
+
+When importing Babylon modules by deep path instead of the package root, explicitly register the scene and Physics V2 components before creating physics bodies:
+
+```js
+import "@babylonjs/core/Physics/joinedPhysicsEngineComponent";
+import "@babylonjs/core/Physics/v2/physicsEngineComponent";
+```
+
+For Vite, import the Havok binary as a URL and pass it to the Emscripten module factory so the production build serves the actual binary rather than resolving a relative URL to the SPA HTML fallback:
+
+```js
+import HavokPhysics from "@babylonjs/havok";
+import havokWasmUrl from "@babylonjs/havok/lib/esm/HavokPhysics.wasm?url";
+const havok = await HavokPhysics({ locateFile: () => havokWasmUrl });
+```
+
+Keep simulation update and rendering explicit in the frame loop:
+
+```js
+engine.runRenderLoop(() => {
+  game.update(engine.getDeltaTime());
+  scene.render();
+});
+```
 
 ## Runtime lifecycle
 - Create the engine only after the canvas exists.
@@ -52,4 +78,4 @@ Keep engine-specific objects at the presentation/runtime boundary. Prefer plain 
 - production artifact served from its actual deployment path.
 
 ## Status
-This guidance is reviewed against official Babylon.js documentation. The repository's reference example is a separate artifact and remains **NOT VERIFIED** until its CI build and browser/device checks pass.
+This guidance is reviewed against official Babylon.js documentation. The reference example's unit tests, production build, and desktop/mobile-emulated Chromium smoke tests pass in CI. Physical Android Chrome and iOS Safari testing remain **NOT RUN**.
