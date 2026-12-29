@@ -18,5 +18,7 @@ body { font-family: ui-sans-serif, system-ui, sans-serif; color: #f1f5ed; }
 #joystick { position: absolute; left: max(22px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); width: 132px; height: 132px; border: 1px solid #b6d3c65c; border-radius: 50%; background: #13282799; z-index: 3; touch-action: none; display: grid; place-items: center; }
 #stick { width: 54px; height: 54px; border: 1px solid #d2f0dfaa; border-radius: 50%; background: #80b8a277; pointer-events: none; }
 #jump { position: absolute; right: max(24px, env(safe-area-inset-right)); bottom: max(42px, env(safe-area-inset-bottom)); width: 76px; height: 76px; border: 1px solid #c4e4d5aa; border-radius: 50%; background: #234b42dd; color: white; font-weight: 700; letter-spacing: .08em; z-index: 3; touch-action: none; }
+#loading { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: #101a1bf2; color: #c8d7ce; letter-spacing: .08em; }
+#loading[hidden] { display: none; }
 #error { position: absolute; inset: 20% 8% auto; z-index: 5; padding: 18px; border: 1px solid #a65b5b; border-radius: 12px; background: #291b1bf2; color: #ffe3e3; overflow-wrap: anywhere; }
 @media (min-width: 900px) { #joystick, #jump { opacity: .55; } }
