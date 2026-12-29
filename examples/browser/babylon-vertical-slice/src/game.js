@@ -23,7 +23,10 @@ export async function startGame(canvas) {
     const physicsPlugin = new HavokPlugin(true, havokInstance);
     game = await createGame(engine, canvas, physicsPlugin);
 
-    engine.runRenderLoop(() => game.update(engine.getDeltaTime()));
+    engine.runRenderLoop(() => {
+      game.update(engine.getDeltaTime());
+      game.render();
+    });
     const onResize = () => engine.resize();
     const onVisibility = () => {
       if (document.hidden) game.clearInput();
