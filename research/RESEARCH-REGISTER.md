@@ -323,3 +323,44 @@ The engine choice is a project decision. Babylon.js is the selected initial path
   - https://developer.playcanvas.com/user-manual/graphics/
 
 No Three.js or PlayCanvas example is included or marked verified. The selected primary implementation remains Babylon.js; the additional guides are version-aware architecture adapters only.
+
+
+## 12. Browser E2E and production-entry verification (2026-12-29)
+
+### Playwright version snapshot
+- `@playwright/test` pinned at **1.66.1**, Apache-2.0.
+- The npm registry showed 1.66.1 as the `latest` tag on 2026-12-29; the official Microsoft Playwright release page records v1.66.1 (2026-12-18).
+- Sources:
+  - https://www.npmjs.com/package/@playwright/test
+  - https://github.com/microsoft/playwright/releases/tag/v1.66.1
+
+### Browser verification achieved
+The Babylon vertical slice now has two HTML entry points:
+- `index.html`: small landing page; does not import Babylon or Havok.
+- `game.html`: loads the Babylon/Havok runtime after explicit Start Game navigation.
+
+GitHub Actions run [#52465940543](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52465940543) passed:
+- `npm ci --no-audit --no-fund`
+- `npm test` (4 Node tests)
+- `npm run build`
+- Playwright desktop Chromium and Pixel 7 mobile emulation (2 E2E project tests), served from Vite's production preview.
+
+The E2E assertions cover: no Babylon/game JavaScript asset requests on the landing page; navigation to `game.html`; visible gameplay HUD and jump control; at least one rendered frame; WebGL2 context not lost; Havok WASM response status 200 with `application/wasm`; and no uncaught page errors. Test screenshots are retained as CI artifacts.
+
+### Production build measurement
+Observed in the same CI build:
+- 50 JavaScript assets: approximately 2.40 MB raw / 592 KB gzip.
+- Game entry chunk: approximately 1.61 MB raw / 409 KB gzip.
+- Havok WASM: approximately 2.09 MB raw / 664 KB gzip.
+- Landing HTML: approximately 1.08 KB raw / 0.58 KB gzip.
+- Landing JavaScript entry: approximately 0.20 KB.
+- Vite still warns that the game entry chunk exceeds 500 KB. The full game payload and asset request fan-out are not mobile-optimized.
+
+### Babylon modular-import and bundling findings
+- Deep imports require explicit Physics V2 scene/node component registration in this sample:
+  - `@babylonjs/core/Physics/joinedPhysicsEngineComponent`
+  - `@babylonjs/core/Physics/v2/physicsEngineComponent`
+- With Vite, import `@babylonjs/havok/lib/esm/HavokPhysics.wasm?url` and pass the URL through the Havok module factory's `locateFile` option. A successful HTTP 200 alone is insufficient; verify the response MIME type is `application/wasm`.
+- The engine render loop must explicitly call scene rendering after simulation updates.
+- A custom Rollup `manualChunks` function that grouped Babylon's internal modules by folder produced a production-only temporal-dead-zone error (`Cannot access 'mt' before initialization`). Removing the internal grouping restored runtime startup. Keep the app-level multi-page boundary; do not arbitrarily partition Babylon internals without testing the exact production bundle.
+- Playwright Pixel 7 is device emulation, not a physical Android device. Physical Android Chrome and iOS Safari tests remain **NOT RUN**.
