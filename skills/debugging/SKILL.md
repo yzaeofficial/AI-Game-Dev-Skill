@@ -156,3 +156,6 @@ A bug is verified only when:
 - Focused tests and relevant build/runtime checks pass.
 - No new relevant errors or regressions are observed.
 - Unavailable checks and residual risks are explicitly reported.
+
+
+- If a production-only Babylon build throws `Cannot access '<binding>' before initialization` after adding Rollup `manualChunks`, inspect generated chunk cycles and module evaluation order. Arbitrary folder-based splitting of Babylon internals can create temporal-dead-zone errors; compare with default Rollup chunking and preserve app-level lazy boundaries instead.
