@@ -1,5 +1,6 @@
 import { Engine } from "@babylonjs/core/Engines/engine";
 import { HavokPlugin } from "@babylonjs/core/Physics/v2/Plugins/havokPlugin";
+import havokWasmUrl from "@babylonjs/havok/lib/esm/HavokPhysics.wasm?url";
 import { createGame } from "./world.js";
 
 export async function startGame(canvas) {
@@ -18,7 +19,7 @@ export async function startGame(canvas) {
     const [{ default: HavokPhysics }] = await Promise.all([
       import("@babylonjs/havok")
     ]);
-    const havokInstance = await HavokPhysics();
+    const havokInstance = await HavokPhysics({ locateFile: () => havokWasmUrl });
     const physicsPlugin = new HavokPlugin(true, havokInstance);
     game = await createGame(engine, canvas, physicsPlugin);
 
