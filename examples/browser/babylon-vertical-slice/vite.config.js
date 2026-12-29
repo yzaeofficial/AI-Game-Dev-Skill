@@ -7,23 +7,6 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         game: fileURLToPath(new URL("./game.html", import.meta.url))
-      },
-      output: {
-        manualChunks(id) {
-          const coreMarker = "/node_modules/@babylonjs/core/";
-          const coreIndex = id.indexOf(coreMarker);
-          if (coreIndex !== -1) {
-            const modulePath = id.slice(coreIndex + coreMarker.length);
-            const [area, subarea] = modulePath.split("/");
-            if (area === "Materials") {
-              return "babylon-materials";
-            }
-            return `babylon-${area.toLowerCase()}`;
-          }
-          if (id.includes("/node_modules/@babylonjs/havok/")) {
-            return "babylon-havok";
-          }
-        }
       }
     }
   }
