@@ -303,7 +303,7 @@ Babylon.js is the selected first implementation path for browser 3D. The officia
 
 ### Sample implementation status
 
-The repository includes `examples/browser/babylon-vertical-slice` with pinned direct dependencies, a capsule character controller, a simple collectible loop, keyboard/touch input, Node unit tests, and a GitHub Actions build workflow. Source was authored against the official API references above. Until the workflow runs successfully and browser/device tests are performed, this is **NOT VERIFIED** as a runnable browser game. No Android Chrome or iOS Safari hardware benchmark is claimed.
+The repository includes `examples/browser/babylon-vertical-slice` with pinned dependencies, a capsule character controller, a collectible loop, keyboard/touch input, Node unit tests, and production-preview Chromium E2E tests. Node tests, production build, desktop keyboard movement, and Pixel 7 mobile-emulated joystick movement have passed in CI (see section 12). Physical Android Chrome and iOS Safari hardware tests remain **NOT RUN**.
 
 ### Browser engine comparison policy
 
@@ -339,7 +339,7 @@ The Babylon vertical slice now has two HTML entry points:
 - `index.html`: small landing page; does not import Babylon or Havok.
 - `game.html`: loads the Babylon/Havok runtime after explicit Start Game navigation.
 
-GitHub Actions run [#52466741960](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52466741960) passed:
+GitHub Actions run [#52467024435](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52467024435) passed:
 - `npm ci --no-audit --no-fund`
 - `npm test` (4 Node tests)
 - `npm run build`
