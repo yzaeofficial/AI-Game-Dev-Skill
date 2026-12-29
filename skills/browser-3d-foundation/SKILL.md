@@ -78,4 +78,4 @@ Keep engine-specific objects at the presentation/runtime boundary. Prefer plain 
 - production artifact served from its actual deployment path.
 
 ## Status
-This guidance is reviewed against official Babylon.js documentation. The reference example's unit tests, production build, and desktop/mobile-emulated Chromium smoke tests pass in CI. Physical Android Chrome and iOS Safari testing remain **NOT RUN**.
+This guidance is reviewed against official Babylon.js documentation. The reference example's unit tests, production build, and desktop/mobile-emulated Chromium smoke tests pass in CI against the production preview. Physical Android Chrome and iOS Safari testing remain **NOT RUN**.
