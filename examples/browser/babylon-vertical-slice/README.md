@@ -44,11 +44,11 @@ Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump,
 - `npm test`: **PASS** (4 Node tests) in GitHub Actions.
 - `npm run build`: **PASS** in GitHub Actions.
 - TypeScript typecheck: **NOT CONFIGURED** (the sample is JavaScript).
-- Build output: 33 JavaScript chunks totaling approximately **2.41 MB (583 KB gzip)** plus a **2.09 MB (664 KB gzip)** Havok WASM binary. Largest individual JavaScript chunk is about **445 KB (102 KB gzip)**. The initial entry is about **3.63 KB (1.38 KB gzip)**; the game runtime is deferred until Start Game. The full post-start payload and request fan-out remain optimization work; do not treat this sample as mobile-payload optimized.
-- `npm run test:e2e`: **PASS** (2 Playwright tests: desktop Chromium and Pixel 7 mobile emulation) in GitHub Actions run [#52464733061](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52464733061). The test now runs against Vite's production preview server.
+- Build output: 50 JavaScript assets totaling approximately **2.40 MB (592 KB gzip)** plus a **2.09 MB (664 KB gzip)** Havok WASM binary. The deferred game entry is about **1.61 MB (409 KB gzip)**; the landing entry is about **0.20 KB** and the landing HTML is about **1.08 KB (0.58 KB gzip)**. Vite still warns that the game entry exceeds 500 KB. The game payload and request fan-out remain optimization work; do not treat this sample as mobile-payload optimized.
+- `npm run test:e2e`: **PASS** (2 Playwright tests: desktop Chromium and Pixel 7 mobile emulation) against the Vite production preview in [run #52465940543](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52465940543).
 - Physical Android Chrome / iOS Safari: **NOT RUN**.
 
-The sample uses separate landing and game HTML entries. The landing entry does not import Babylon or Havok; clicking Start Game navigates to the game entry, which loads the runtime. Avoid manually partitioning Babylon's internal modules into arbitrary Rollup chunks: cyclic module dependencies can produce temporal-dead-zone initialization errors. CI runs unit tests, builds the production artifact, serves it with `vite preview`, then runs desktop and mobile-emulated Chromium smoke tests. Physical-device tests remain outstanding.
+The sample uses separate landing and game HTML entries. The landing entry does not import Babylon or Havok; clicking Start Game navigates to the game entry, which loads the runtime. Avoid manually partitioning Babylon's internal modules into arbitrary Rollup chunks: cyclic module dependencies can produce temporal-dead-zone initialization errors. CI runs unit tests, builds the production artifact, serves it with `vite preview`, then runs desktop and mobile-emulated Chromium smoke tests and retains gameplay screenshots. Physical-device tests remain outstanding.
 
 ## Official references
 
