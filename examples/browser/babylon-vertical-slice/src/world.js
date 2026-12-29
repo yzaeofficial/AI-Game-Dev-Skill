@@ -241,8 +241,17 @@ export async function createGame(engine, canvas, physicsPlugin) {
     for (const fragment of fragments) fragment.rotation.y += dt * 1.3;
   }
 
+  let renderedFrames = 0;
+  scene.onAfterRenderObservable.add(() => {
+    renderedFrames += 1;
+    canvas.dataset.renderedFrames = String(renderedFrames);
+  });
+
   return {
     update,
+    render() {
+      scene.render();
+    },
     clearInput: input.clear,
     dispose() {
       input.dispose();
