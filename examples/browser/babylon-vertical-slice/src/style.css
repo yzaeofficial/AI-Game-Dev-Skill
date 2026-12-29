@@ -3,6 +3,13 @@ html, body, #game-shell { width: 100%; height: 100%; margin: 0; overflow: hidden
 body { font-family: ui-sans-serif, system-ui, sans-serif; color: #f1f5ed; }
 #game-shell { position: relative; min-height: 100dvh; }
 #game-canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+#start-screen { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 28px; text-align: center; background: radial-gradient(ellipse at center, #1d3935eF, #101a1bf7 70%); }
+#start-screen[hidden], #game-ui[hidden] { display: none; }
+#start-screen h1 { margin: 0; font-size: clamp(30px, 7vw, 54px); letter-spacing: -.04em; }
+#start-screen p { max-width: 460px; margin: 0; color: #c8d7ce; line-height: 1.55; }
+#start-game { margin-top: 12px; min-width: 180px; min-height: 52px; border: 1px solid #b8e4d0; border-radius: 999px; background: #285e50; color: white; font-weight: 750; letter-spacing: .12em; touch-action: manipulation; }
+#start-game:disabled { opacity: .7; }
+#start-screen .hint { margin-top: 10px; font-size: 12px; color: #a8bdb2; }
 #hud { position: absolute; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left)); z-index: 2; pointer-events: none; text-shadow: 0 2px 12px #000; }
 .brand { font-size: 11px; letter-spacing: .18em; color: #a9c8b6; }
 #objective { margin-top: 8px; font-size: 20px; font-weight: 650; }
