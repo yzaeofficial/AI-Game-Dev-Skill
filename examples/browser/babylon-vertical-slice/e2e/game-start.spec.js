@@ -57,8 +57,8 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
   expect(webglReady).toBe(true);
   expect(wasmResponses).toEqual([{ status: 200, contentType: "application/wasm" }]);
   expect(pageErrors).toEqual([]);
-  await testInfo.attach("gameplay-screenshot", {
-    body: await page.screenshot({ fullPage: false }),
-    contentType: "image/png"
+  await page.screenshot({
+    path: testInfo.outputPath("gameplay-screenshot.png"),
+    fullPage: false
   });
 });
