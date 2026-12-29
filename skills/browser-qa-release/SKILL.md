@@ -31,7 +31,7 @@ scope: browser game CI/CD and release
 Use the repository's [evidence-driven debugging skill](../debugging/SKILL.md). Reproduce first, preserve logs, identify the earliest divergent state, test one hypothesis at a time, implement the smallest root-cause fix, and add a regression test. A build passing is not proof that gameplay works.
 
 ## Automation
-Use a pinned browser automation version and retain traces, screenshots, console logs, and network failures. Avoid brittle selectors and arbitrary sleeps. Use semantic roles and deterministic fixtures. Test mobile layout and touch separately from desktop mouse emulation.
+Use a pinned browser automation version and retain traces, screenshots, console logs, and network failures. Avoid brittle selectors and arbitrary sleeps. Use semantic roles and deterministic fixtures. Test mobile layout and touch separately from desktop mouse emulation. The Babylon reference workflow uses Playwright against the production preview, with desktop keyboard movement and Pixel 7 emulated joystick movement; emulation is not a substitute for physical Android Chrome or iOS Safari testing.
 
 ## Release
 Build once from a known commit. Deploy that artifact. Verify health, content type, asset paths, caching, runtime boot, core player loop, and the served commit identifier. If deployment cannot expose a revision identifier, record the immutable deployment URL and commit mapping.
