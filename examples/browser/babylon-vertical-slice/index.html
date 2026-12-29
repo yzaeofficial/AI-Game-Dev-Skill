@@ -10,14 +10,23 @@
   <body>
     <main id="game-shell">
       <canvas id="game-canvas" aria-label="3D exploration game"></canvas>
-      <section id="hud" aria-live="polite">
-        <div class="brand">FRAGMENTS OF THE GROVE</div>
-        <div id="objective">Collect the three light fragments</div>
-        <div id="counter">0 / 3</div>
-        <div id="message" role="status">WASD / arrows to move · Space to jump · drag to orbit</div>
+      <section id="start-screen">
+        <div class="brand">BROWSER GAME VERTICAL SLICE</div>
+        <h1>Fragments of the Grove</h1>
+        <p>Restore the grove by finding three light fragments.</p>
+        <button id="start-game" type="button">START GAME</button>
+        <p class="hint">Desktop: WASD / arrows, Space to jump, drag to orbit.<br />Touch: joystick to move, Jump button, drag to orbit.</p>
       </section>
-      <div id="joystick" aria-label="Movement joystick"><div id="stick"></div></div>
-      <button id="jump" type="button" aria-label="Jump">JUMP</button>
+      <section id="game-ui" hidden>
+        <div id="hud" aria-live="polite">
+          <div class="brand">FRAGMENTS OF THE GROVE</div>
+          <div id="objective">Collect the three light fragments</div>
+          <div id="counter">0 / 3</div>
+          <div id="message" role="status">WASD / arrows to move · Space to jump · drag to orbit</div>
+        </div>
+        <div id="joystick" aria-label="Movement joystick"><div id="stick"></div></div>
+        <button id="jump" type="button" aria-label="Jump">JUMP</button>
+      </section>
       <div id="error" role="alert" hidden></div>
     </main>
     <script type="module" src="/src/main.js"></script>
