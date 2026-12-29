@@ -11,7 +11,7 @@ export default defineConfig({
             const modulePath = id.slice(coreIndex + coreMarker.length);
             const [area, subarea] = modulePath.split("/");
             if (area === "Materials") {
-              return `babylon-materials-${(subarea || "base").toLowerCase()}`;
+              return "babylon-materials";
             }
             return `babylon-${area.toLowerCase()}`;
           }
