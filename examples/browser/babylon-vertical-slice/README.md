@@ -7,9 +7,9 @@ A deliberately small, source-only third-person exploration sample. The player co
 | Package | Version | License |
 |---|---:|---|
 | `@babylonjs/core` | 9.40.0 | Apache-2.0 |
-| `@babylonjs/loaders` | 9.40.0 | Apache-2.0 |
 | `@babylonjs/havok` | 1.3.14 | MIT |
 | `vite` | 6.3.6 | MIT |
+| `@playwright/test` | 1.66.1 | Apache-2.0 |
 
 Babylon 9.40.0 is the latest stable release observed on the official release page for this review date (released 2026-12-14). Havok is independently versioned. Recheck all package versions before upgrading.
 
@@ -18,9 +18,11 @@ Babylon 9.40.0 is the latest stable release observed on the official release pag
 Requires Node.js 20+ and npm.
 
 ```sh
-npm install
+npm ci
 npm test
 npm run build
+npx playwright install chromium
+npm run test:e2e
 npm run dev
 ```
 
@@ -32,21 +34,21 @@ Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump,
 - WebGL renderer path only. WebGPU is documented as an optional future experiment, not enabled here.
 - Havok WASM requires WebAssembly SIMD. Babylon's documentation states that iOS versions earlier than 16.4 do not support the required SIMD feature; later versions still require actual browser/device validation.
 - No save system, audio, networking, combat, or production deployment.
-- The sample has passed its Node unit tests and Vite production build in GitHub Actions. It has not been run in a browser or on a physical Android/iPhone device; CI success is not a gameplay or device pass.
-- No package lockfile is included yet. Generate and commit one after a clean install before treating the dependency graph as reproducible.
+- Playwright E2E tests run in desktop Chromium and Pixel 7 mobile emulation. Emulation is not a physical Android device test and does not validate iOS Safari.
+- The exact dependency graph is pinned in `package-lock.json`; CI verifies it with `npm ci`.
 
 ## Verification status
 
 - Source/API review against Babylon's official 9.40.0-era documentation: **REVIEWED**.
-- `npm install --no-audit --no-fund`: **PASS** in GitHub Actions.
+- `npm ci --no-audit --no-fund`: **PASS** in GitHub Actions.
 - `npm test`: **PASS** (4 Node tests) in GitHub Actions.
 - `npm run build`: **PASS** in GitHub Actions.
 - TypeScript typecheck: **NOT CONFIGURED** (the sample is JavaScript).
 - Bundle warning: Vite reported a main JavaScript chunk of approximately **1.64 MB (417.42 KB gzip)**. This is a known optimization task; do not treat this sample as mobile-payload optimized.
-- Browser smoke test: **NOT RUN**.
-- Android Chrome / iOS Safari physical-device test: **NOT RUN**.
+- Playwright desktop Chromium and Pixel 7 emulation: **PENDING latest CI run**.
+- Physical Android Chrome / iOS Safari: **NOT RUN**.
 
-CI evidence: [run #52082421948](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52082421948), head commit `1f344f368fdc3fa8be5effbae16b357e3ff2b86f`. The workflow ran dependency installation, unit tests, and production build successfully. The main bundle warning remains open. A subsequent workflow run is triggered by the latest sample documentation and workflow changes.
+The sample defers Babylon/Havok imports until the user selects Start Game. The Vite build splits Babylon subsystems into cacheable chunks; the initial entry and the full deferred runtime must be measured separately. CI now includes browser automation, but browser tests are only considered verified after the corresponding Actions run passes.
 
 ## Official references
 
