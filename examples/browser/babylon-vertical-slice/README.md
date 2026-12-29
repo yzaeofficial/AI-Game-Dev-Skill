@@ -48,7 +48,7 @@ Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump,
 - `npm run test:e2e`: **PASS** (2 Playwright tests: desktop Chromium and Pixel 7 mobile emulation) in GitHub Actions run [#52464733061](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52464733061). The test now runs against Vite's production preview server.
 - Physical Android Chrome / iOS Safari: **NOT RUN**.
 
-The sample defers Babylon/Havok imports until the user selects Start Game. The Vite build splits Babylon subsystems into cacheable chunks. CI runs unit tests, builds the production artifact, serves it with `vite preview`, then runs desktop and mobile-emulated Chromium smoke tests. Physical-device tests remain outstanding.
+The sample uses separate landing and game HTML entries. The landing entry does not import Babylon or Havok; clicking Start Game navigates to the game entry, which loads the runtime. Avoid manually partitioning Babylon's internal modules into arbitrary Rollup chunks: cyclic module dependencies can produce temporal-dead-zone initialization errors. CI runs unit tests, builds the production artifact, serves it with `vite preview`, then runs desktop and mobile-emulated Chromium smoke tests. Physical-device tests remain outstanding.
 
 ## Official references
 
