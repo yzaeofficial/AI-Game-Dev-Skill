@@ -13,7 +13,11 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 
 | Skill / guide | Purpose |
 |---|---|
+| [Game originality and product identity](skills/design/GAME-ORIGINALITY-AND-IDENTITY.md) | Distinct concepts and gameplay loops, naming, art direction, UI identity, portfolio similarity audits and originality gates. |
+| [Gameplay benchmarking and failure analysis](skills/design/GAMEPLAY-BENCHMARK-AND-FAILURE-ANALYSIS.md) | Reference-game research, observable reverse-engineering, MDA analysis, boredom diagnosis, level progression audits and evidence-based fixes. |
+| [Polarity Lab benchmark evaluation](docs/GAMEPLAY-BENCHMARK-EVALUATION-POLARITY-LAB.md) | Case study applying reference-driven analysis to the magnetic puzzle prototype; playtest limitations are explicit. |
 | [Visual quality and presentation production](skills/visual-quality/SKILL.md) | Art direction, environment and tree detail, character quality, animation, materials, lighting, VFX, flicker diagnosis, mobile performance, and visual acceptance. |
+| [Visual quality gate](docs/VISUAL-QUALITY-GATE.md) | Fixed evidence requirements, review scorecard, blockers, and PASS/FAIL/BLOCKED outcomes for visual milestones. |
 | [Game character development](skills/characters/SKILL.md) | Character identity and design, modeling, rigging, animation, engine integration, and mobile verification. |
 | [Blender + MPFB + MakeHuman character pipeline](skills/characters/BLENDER-MPFB-PIPELINE.md) | Human generation, rigging, GLB export, asset provenance, licensing, and validation. |
 | [Game environment art](skills/environment-art/SKILL.md) | Terrain, vegetation, composition, materials, lighting, environment-state changes, and visual QA. |

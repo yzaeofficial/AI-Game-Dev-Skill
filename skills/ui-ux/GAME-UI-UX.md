@@ -7,6 +7,10 @@ engines: engine-neutral; widget APIs are engine-specific
 
 # Game UI/UX
 
+## Product identity and anti-template rule
+
+Derive each game's screen flow, HUD, information hierarchy, typography, iconography, panel treatment and interaction patterns from its actual player tasks and design pillars. Do not carry a previous project's interface forward as a default. Shared accessibility conventions and platform controls are acceptable; repeated screen composition and hierarchy require an explicit product-specific reason. For new games, complete the [Game Originality and Product Identity](../design/GAME-ORIGINALITY-AND-IDENTITY.md) portfolio audit before finalizing wireframes.
+
 ## Workflow
 1. Inventory target resolutions, aspect ratios, safe areas, supported input devices, localization needs, and existing UI conventions.
 2. Define screen flow and state transitions before building individual widgets. Use a screen stack or explicit navigation model for menus, pause, dialogs, and overlays.

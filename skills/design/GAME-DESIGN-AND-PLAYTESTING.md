@@ -27,6 +27,9 @@ engines: engine-neutral
 ## Playtest evidence
 Separate direct observations, player opinions, and developer interpretation. Do not generalize from a tiny sample. Record participant context only when necessary and with appropriate consent. Avoid collecting sensitive personal information.
 
+## Reference-game benchmarking
+For substantial projects or a game that feels repetitive, confusing, or weak, apply [Gameplay Benchmarking and Failure Analysis](GAMEPLAY-BENCHMARK-AND-FAILURE-ANALYSIS.md). Select references by core player activity and decision structure, map their observable loops, compare the same player tasks, and turn findings into testable hypotheses. Do not claim a fix improved fun without post-change playtest evidence.
+
 ## Verification
 A prototype passes when the core action is understandable, controls are usable, feedback communicates outcomes, the loop can be completed and restarted, and the main design risk has evidence rather than an assumption.
 

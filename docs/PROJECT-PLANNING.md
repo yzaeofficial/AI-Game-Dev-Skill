@@ -63,6 +63,8 @@ Measure:
 
 ### Phase C — Game concept research
 
+Apply [Game Originality and Product Identity](../skills/design/GAME-ORIGINALITY-AND-IDENTITY.md) before concept selection. Compare candidates against prior projects and do not count a theme, title, camera change or new collectible as a distinct gameplay hook. Apply [Gameplay Benchmarking and Failure Analysis](../skills/design/GAMEPLAY-BENCHMARK-AND-FAILURE-ANALYSIS.md) to research 2–4 relevant reference games, compare observable core loops and player decisions, identify design gaps, and validate proposed improvements.
+
 Research several genres without prematurely selecting one. Candidate areas may include puzzle, arcade, adventure, simulation, strategy, survival, and roguelite mechanics. These are research categories, not requirements.
 
 For each candidate:

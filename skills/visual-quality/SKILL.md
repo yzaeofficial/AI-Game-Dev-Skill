@@ -1,373 +1,390 @@
 ---
 name: visual-quality-production
-description: Plan, build, diagnose, and verify high-quality real-time 3D game visuals across environments, vegetation, characters, animation, lighting, materials, and visual effects without sacrificing target-platform performance.
-status: research-backed
-engines: engine-neutral; Babylon.js, Three.js, glTF, and mobile-browser notes
+description: Enforce a reference-led production workflow for coherent, polished real-time game visuals; build and verify art, assets, animation, lighting, and target-device quality instead of treating visual features or green CI as proof.
+status: revised; practical-validation: pending
+engines: engine-neutral; Babylon.js and glTF implementation notes; adapt to inspected engine/version
 ---
 
-# Visual Quality and Presentation Production
+# Visual Quality Production System
 
-## Purpose
+## Mission and non-negotiable rule
 
-Use this skill when a game looks generic, unfinished, flat, repetitive, visually unstable, poorly animated, or noticeably below its intended reference quality. It also applies before production begins, so visual quality is designed and measured rather than postponed until the end.
+Use this skill whenever a game is planned, built, reviewed or repaired and visual quality matters.
 
-The goal is not maximum polygon count, photorealism, or copying a successful game. The goal is a coherent visual identity with convincing forms, materials, lighting, animation, environmental response, readable gameplay, and stable performance on the weakest supported device.
+**The objective is a coherent, intentional, polished game presentation at the player's actual camera distance and on the weakest supported target device.** It is not maximum polygon count, a pile of effects, imitation of a famous game, or completion of a checklist.
 
-A technically running game is not automatically a visually finished game. Gameplay completion, visual acceptance, performance acceptance, and release readiness are separate gates.
+A game is not visually accepted because it builds, deploys, starts, is playable, contains trees/particles/shadows/fog/PBR materials, uses assets labelled "AAA" or "game-ready", passes CI, or looks good only in a DCC viewport or isolated close-up.
 
-## 1. Inspect before changing anything
+**Visual acceptance requires inspection of the integrated runtime against an approved visual target, fixed review views and target-device evidence.** Missing evidence means BLOCKED or NOT VERIFIED, never PASS.
 
-1. Inspect the current repository, branch, working tree, recent diffs, art-direction documents, asset folders, scene construction, render loop, camera, materials, lighting, animation controller, post-processing, and test evidence.
-2. Identify the exact engine and installed version from the lockfile/project manifest. Check the target graphics API, browser/device matrix, and actual runtime build.
-3. Inventory shipped and placeholder assets. Record source files, runtime formats, dimensions, texture sizes, mesh/vertex counts, materials, skeletons, clips, LODs, and licensing/provenance where available.
-4. Capture the current runtime at fixed, documented camera positions and settings. Include close, normal gameplay, and distant views.
-5. Separate observed defects from possible causes. Do not call a tree low quality, a shader unstable, or an animation broken without examining the runtime result.
-6. Preserve existing gameplay, architecture, thresholds, classifiers, and performance budgets unless the owner explicitly authorizes a change.
+This workflow cannot guarantee professional art by itself. It reduces avoidable failure by forcing concrete targets, suitable assets, iteration, evidence and rejection of weak results.
 
-**Required baseline:** a reproducible set of screenshots or video, device/build/settings metadata, asset inventory, and a list of visual defects ranked by player impact.
+## 0. Route to specialist skills
 
-## 2. Establish an art direction that can be built
+Before establishing art direction for a new game, apply [Game Originality and Product Identity](../design/GAME-ORIGINALITY-AND-IDENTITY.md). It is the upstream gate for concept, naming, visual identity and UI differentiation; visual polish is not a substitute for a distinct game.
 
-Write a short art-direction brief before creating a large asset batch:
+Apply relevant companion skills rather than duplicating their technical procedures:
+- Character design, rigging, deformation and integration: [Game Character Development](../characters/SKILL.md).
+- Terrain, vegetation, zone composition and environment states: [Game Environment Art](../environment-art/SKILL.md).
+- Asset provenance, formats and import validation: [Game Asset Production](../assets/GAME-ASSET-PRODUCTION.md).
+- Runtime animation architecture: [Animation Systems](../animation/ANIMATION-SYSTEMS.md).
+- Rendering budgets and profiling: [Performance Optimization](../performance/PERFORMANCE-OPTIMIZATION.md).
+- Automated/platform QA: [Game QA and Release](../qa/GAME-QA-AND-RELEASE.md).
+- Browser touch/orientation: [Mobile Browser Game Development](../mobile-web/SKILL.md).
 
-- Visual target: stylized, stylized-realistic, realistic, low-poly, or another intentional style.
-- Shape language: proportions, silhouette complexity, edge treatment, and level of exaggeration.
-- Palette: base colors, accent colors, biome roles, and rules for contrast.
-- Material language: how wood, stone, soil, foliage, cloth, metal, skin, water, and magic respond to light.
-- Lighting language: time of day, key/fill balance, shadow softness, atmospheric depth, and local light behavior.
-- Detail density by camera distance and gameplay importance.
-- Character proportions, facial style, clothing construction, and animation personality.
-- Environmental motion and VFX intensity.
-- Platform-specific quality tiers and non-negotiable visual features.
+Inspect the repository and verify versions before relying on any companion guidance.
 
-Use reference games to understand design principles, not to copy their characters, assets, maps, effects, or distinctive trade dress. Keep the style internally consistent. A detailed realistic character in a toy-like world, or highly detailed trees beside primitive terrain, can make the entire scene feel incoherent.
+## 1. Inspect the actual project first
 
-### Benchmark lessons from shipped games
+1. Identify repository, branch, commit, working-tree state, build system, lockfile, engine and exact installed version.
+2. Inspect art direction, camera, player scale, level dimensions, asset folders, import settings, scene graph, materials, lights, shadows, animation controller, post-processing and quality settings.
+3. Identify target hardware, browser/runtime, orientation, resolution, graphics backend and lowest supported quality tier. Treat the weakest supported device as a design constraint from the start.
+4. Inventory high-impact visible assets: source, runtime file, creator, license, texture resolution, mesh/material count, skeleton/clips, LODs, file size, import settings and known defects.
+5. Identify placeholders, primitive stand-ins, missing assets, duplicated silhouettes, inconsistent styles and unverified third-party files. A filename or marketplace label proves neither quality nor licensing.
+6. Capture a baseline from the running game at repeatable camera positions. If it cannot run, record that limitation; do not invent visual findings.
+7. Preserve gameplay behavior, architecture, approved art direction, performance budgets, thresholds and classifiers unless explicitly authorized to change them.
 
-These are transferable observations, not a ranking or a claim that every game uses the same technology:
+Deliver before implementation: current-state summary with commit/versions; asset inventory and provenance gaps; baseline screenshots/video with camera/device/settings; ranked visual defects with evidence; unknowns and blocked checks.
 
-- **Genshin Impact:** establish visual standards across target platforms early. Readable forms, controlled color, lighting, atmosphere, and scalable rendering must work together; mobile is a real design target, not a late downgrade.
-- **The Legend of Zelda: Breath of the Wild:** prioritize clear silhouettes, color grouping, landmarks, curiosity, and readable traversal. More detail is not always better if it harms visual separation or navigation.
-- **Ghost of Tsushima:** environmental motion feels coherent when wind, foliage, cloth, particles, and weather share a common directional logic instead of behaving as unrelated effects.
-- **Tchia:** convincing movement depends on transitions and responsive animation as much as on individual clips. Small teams benefit from a clear visual identity and carefully chosen high-impact effects.
-- **Valheim:** a deliberately simple style can still be cohesive and atmospheric. Its low-poly look is an intentional direction, not evidence that generic low-detail assets satisfy a detailed stylized-realistic brief.
-- **Enshrouded:** environment quality is iterative. Terrain, tree silhouettes, distant detail, biome lighting, fog, and indirect illumination require repeated runtime review; distant flicker and shadow instability can remain visible even after other improvements.
+Separate **observed facts**, **hypotheses** and **proposed changes**. Never present a suspected rendering cause as confirmed before a controlled test.
 
-## 3. Build a visual hierarchy
+## 2. Establish a buildable visual target
 
-For each gameplay view, identify:
+Do not begin large-scale asset creation from vague adjectives such as "beautiful", "realistic", "AAA", "Genshin-like" or "detailed".
 
-1. Primary subject: player, creature, interactable, or objective.
-2. Secondary subject: nearby terrain, props, vegetation, or supporting characters.
-3. Navigation cues: paths, landmarks, contrast, lighting, and silhouette.
-4. Atmosphere: depth, fog, weather, particles, and background movement.
+Create an Art Direction & Visual Target Brief containing:
 
-The primary subject must remain readable against the environment. Use composition, value contrast, color grouping, scale, and controlled background detail. Do not solve every readability problem with outlines, bloom, saturation, or UI markers.
+### Identity
+- One-sentence visual identity and emotional tone.
+- Chosen style (stylized realism, painterly fantasy, grounded realism, deliberate low-poly, etc.) and what it is not.
+- Shape language: proportions, silhouette complexity, edge treatment and exaggeration.
+- Palette: dominant/supporting/accent colors, value contrast and biome rules.
+- Material language for skin, hair, cloth, leather, metal, wood, bark, foliage, soil, stone, water and magic.
+- Lighting language: time of day, key/fill/rim logic, shadow character, exposure and atmospheric depth.
+- Environmental motion: wind, foliage, cloth, particles, water and weather.
+- UI presentation rules where the interface affects composition.
 
-Review every important asset at:
-- Close inspection distance.
-- Normal gameplay distance.
-- The smallest common on-screen size.
-- The intended mobile resolution and aspect ratio.
+### Reference board
+Use a curated board (normally 6–12 images) grouped by what each teaches: environment composition, vegetation, character, material, lighting, animation, effects and UI. Record source, creator, license/usage restrictions and the specific feature studied.
 
-If the asset only looks good in a DCC viewport or a close-up screenshot, it has not passed gameplay review.
+References are analysis aids, not permission to copy copyrighted assets, characters, maps, signature designs or distinctive compositions. Translate each reference into original project-specific rules.
 
-## 4. Environment and terrain quality
+For every target, record what is being matched, what must remain original, the gameplay camera distance where it must hold, and an observable acceptance statement.
 
-Build environments in layers:
+### In-engine target frames
+Define at least:
+- normal gameplay with player and objective;
+- environment establishing view;
+- hero asset close view;
+- movement/interaction frame or short clip;
+- distant view testing LOD and composition.
 
-### Macro structure
-- Distinct terrain masses, slopes, ridgelines, valleys, cliffs, clearings, water bodies, and traversal corridors.
-- A readable route with landmarks and intentional sight lines.
-- Meaningful foreground, mid-ground, and background separation.
-- Biome identity expressed through landform, vegetation, material, lighting, and weather—not only color grading.
+Specify reproducible camera position/markers, FOV, resolution, render scale, quality tier, time/weather state and capture method. A reference board without in-engine target frames is incomplete.
 
-### Medium structure
-- Rock formations, roots, fallen trunks, ruins, paths, shrubs, ferns, props, and architectural features.
-- Natural transitions between terrain materials and between built and natural surfaces.
-- Variation in scale, orientation, spacing, and silhouette.
+### Approval gate
+Do not scale production until brief, references, target frames, device tier and acceptance statements agree. Ask the owner to approve major identity/style changes. If approval is unavailable, make only a clearly labelled exploratory slice, not irreversible mass production.
 
-### Fine detail
-- Bark breakup, soil/rock variation, leaf litter, moss, small plants, material normal detail, edge wear, and restrained particles.
-- Fine detail must support the larger forms; it cannot compensate for weak macro structure.
+## 3. Prove the direction with a vertical slice
 
-Avoid flat single-color terrain, repeated prop placement, obvious procedural grids, floating objects, path strips that look detached from the ground, and repeated identical silhouettes. Procedural variation should support authored composition rather than replace it.
+Build one representative playable slice before expanding content. It must include the player/primary character, representative terrain and traversal, important vegetation/architecture/props, final-intent materials and lighting, one meaningful interaction/effect, actual camera/movement and target-platform quality settings.
 
-## 5. Tree and vegetation production
+This is not a graybox with post-processing. It is a small piece of near-final quality.
 
-Trees are major silhouette and lighting elements. A tree should read as a constructed living form, not a trunk with a generic sphere attached.
+Compare it against approved target frames. If it fails, stop content expansion and fix the art direction, assets or rendering foundation first. Do not multiply weak assets across the game.
 
-### Tree design checklist
+## 4. Asset strategy: select, inspect, integrate, multiply
 
-- **Trunk:** tapered profile, believable base flare or roots where appropriate, non-uniform curvature, and a silhouette that changes with height.
-- **Bark:** material and/or geometry variation, readable roughness, restrained color breakup, and scale-appropriate detail.
-- **Branches:** visible primary branching structure; secondary branching where the camera can resolve it. Avoid identical radial spokes.
-- **Canopy:** layered, asymmetrical masses with varied cluster sizes and gaps. Keep a recognizable species silhouette.
-- **Leaves/needles:** use geometry, cards, or clusters appropriate to the camera and device. Ensure normals, alpha mode, two-sided behavior, and lighting are deliberate.
-- **Variation:** author several species and meaningful age/size variants. Randomize rotation and scale within plausible ranges; do not rely on random transforms to disguise one weak model.
-- **Ground integration:** roots, fallen leaves, moss, surrounding plants, and contact shadows where appropriate.
-- **Motion:** wind should move foliage with coherent direction, phase, amplitude, and damping. The trunk should not bend like a flexible tube unless the species and wind strength justify it.
+### Choose the right production method
+Use the smallest method that can meet the approved target: licensed inspected production assets, original authored assets, a consistent asset pack with targeted edits, procedural generation where it achieves the required quality, or a hybrid.
 
-### LOD and distance strategy
+**Procedural is a method, not a quality level.** It can ship only when geometry, silhouettes, materials, composition and motion pass the same review as authored assets. Do not use primitive shapes as an unlabelled substitute for required final art.
 
-Use measured, camera-aware levels of detail:
+Do not assume a model is high quality because it is rigged, PBR, high-poly, downloadable or labelled game-ready. Inspect it in the actual camera and lighting.
 
-- **Near:** full trunk/branch/canopy structure and materials; preserve the silhouette and visible surface detail.
-- **Mid:** reduce hidden geometry and fine leaf detail while retaining the species silhouette and canopy depth.
-- **Far:** use a stable, low-cost representation that preserves the overall tree mass and color grouping. A billboard may be appropriate at genuinely distant ranges, but should not be the normal gameplay representation if it looks flat.
-- **Transitions:** use stable distance thresholds, hysteresis or cross-fading where supported and affordable. Avoid visible popping, sudden scale changes, or switching between incompatible silhouettes.
+### Asset admission gate
+Before an asset becomes a production dependency, record exact source URL/creator, license and allowed use, source/runtime files, scale/axes/origin/hierarchy, mesh/vertex/index counts, material slots and texture dimensions, skeleton/bones/weights/clips, LOD/collision if needed, visual inspection at close/gameplay/far views, integration result and limitations.
 
-Test against the actual camera path, not only a static distance chart. Check both camera approach and retreat.
+Reject or quarantine assets with unclear rights, missing dependencies, broken normals/UVs, poor deformation, severe clipping, inconsistent style, unusable textures, broken exports or unverified provenance. Never silently substitute an unlicensed asset.
 
-### Vegetation performance
+### Prioritize by player attention
+1. Hero assets: player, key creatures, focal landmarks, central interactables.
+2. Framing assets: foreground trees/rocks/buildings and props shaping the view.
+3. Navigation assets: paths, landmarks, gates and objective cues.
+4. Supporting assets: mid/far vegetation, clutter and background structures.
+5. Ambient detail: small plants, debris, particles and distant decoration.
 
-Measure draw calls, instances, visible triangles, overdraw, alpha-tested pixels, shadow casters, texture memory, and frame time. Use instancing or thin instances when supported and appropriate. Batch compatible materials, but do not force unlike species into one material if it damages quality or maintainability. Consider excluding distant or low-impact vegetation from expensive shadow passes after visual A/B testing.
+A weak hero asset cannot be hidden by adding ambient detail. Prioritize screen-space visibility and player attention.
 
-## 6. Character quality and integration
+## 5. Environment production order
 
-A character is a complete production asset: design, model, materials, rig, deformation, animation, export, runtime integration, and evidence.
+Build in this order; do not decorate a weak foundation:
+1. Composition and macro forms: terrain masses, slopes, paths, sight lines, negative space, focal point and foreground/midground/background.
+2. Medium forms: authored tree/rock/architecture silhouettes, roots, cliffs, ruins, shrubs and major props.
+3. Materials and lighting: terrain blending, bark/stone/foliage response, key/fill balance, shadow direction, exposure and atmosphere.
+4. Fine detail: moss, leaf litter, bark breakup, small plants, decals and restrained particles.
+5. Motion and state: wind, weather, water, restoration/damage states and interactions.
+6. Distance treatment: LODs, impostors where appropriate, fog and background composition.
 
-Review:
-- Distinct silhouette and believable proportions for the chosen style.
-- Face, eyes, hair volume, hands, feet, and clothing construction at actual gameplay distance.
-- Material differentiation: skin, hair, cloth, leather, metal, and accessories should not share one generic response.
-- Clean topology and UVs; correct normals and texture color space.
-- Joint deformation at shoulders, elbows, wrists, hips, knees, ankles, neck, and face where applicable.
-- Stable scale, orientation, root, skeleton hierarchy, attachment sockets, and collision relationship.
-- Clothing/hair clipping and accessory detachment during the full animation set.
-- Reimported runtime asset, not only the source DCC scene.
+### Trees and vegetation
+A tree is a major silhouette and lighting object, not a trunk with a generic ball canopy. Review trunk taper/base flare/roots/curvature/bark scale; visible primary branching; layered asymmetrical canopy masses and species identity; leaf representation for camera/device; normals/material/alpha behavior; ground integration; coherent wind response; and several genuinely distinct species silhouettes.
 
-Do not accept a character because a single idle pose looks good. Review front, side, back, close-up, gameplay-distance, and moving views. Keep placeholders visibly marked and block them from release if final character assets are required.
+Procedural placement should create plausible ecological groupings, negative space and traversal clearance. Randomness must not create floating props, uniform grids, repeated clusters or blocked routes.
 
-For detailed modeling, rigging, retargeting, and character integration, also use [Game Character Development](../characters/SKILL.md).
+### Terrain and architecture
+Terrain needs intentional macro relief and integrated material transitions. Paths should sit in the ground and align with collision. Hero landmarks need construction logic, readable silhouettes and clear sight lines. Reject flat single-color surfaces, detached path strips, repeated placement and props without ground contact.
 
-## 7. Animation quality
+### Distance quality
+Review major assets close, at gameplay distance and far away. LOD must preserve silhouette, scale, color grouping and stable motion. Test camera approach and retreat for popping, shimmer, alpha noise and shadow transitions.
 
-Create clips around player actions and transitions, not as an isolated collection of files.
+## 6. Character and animation production rules
 
-Baseline as required by the game:
-- Idle with subtle secondary motion.
-- Walk, run, sprint, turn, start, and stop.
-- Jump, fall, land, and recovery.
-- Gather, interact, inspect, activate, equip, and other game-specific actions.
-- Creature locomotion and reactions where relevant.
+Apply the full character-development and animation specialist skills. Review front/side/back/three-quarter views; face, hair, hands, feet and clothing; material separation; gameplay-distance readability; silhouette against the actual environment; deformation at shoulders/elbows/wrists/hips/knees/ankles/neck; clipping and attachment stability; required idle/locomotion/jump/land/interaction clips; foot contact, weight, balance, anticipation, follow-through and blending; interrupted actions, low frame rate, pause/resume and input changes; and the runtime-loaded asset/controller.
 
-Review:
-1. Weight transfer, balance, anticipation, follow-through, and readable intent.
-2. Foot contacts, foot sliding, ground penetration, floating, and root-motion consistency.
-3. Transitions between states, including interrupted actions and rapid input changes.
-4. Animation behavior at low frame rates and after pause/resume.
-5. Camera framing and silhouette through the full motion.
-6. Event timing and gameplay synchronization.
+A list of animation clip names is not evidence of good animation. Inspect moving footage. One attractive idle pose does not constitute a finished character.
 
-Use explicit state transitions and blending. Do not abruptly swap clips when the pose difference is visible. Do not let animation events become the only authority for irreversible gameplay state changes. Keep visual animation separate from gameplay movement unless root motion is an intentional, documented contract.
+## 7. Materials, lighting, atmosphere and effects
 
-For state machines, blending, retargeting, root motion, and IK, also use [Runtime Animation Systems](../animation/ANIMATION-SYSTEMS.md).
-
-## 8. Materials, lighting, and atmosphere
+Treat these as one art-directed system, not independent feature checkboxes.
 
 ### Materials
-- Use a consistent physically based material workflow where supported.
-- Give each material a plausible roughness/metalness response. Most natural materials are not metallic.
-- Check texture color spaces, normal map conventions, UV scale, tiling, mipmaps, anisotropy, and compression.
-- Avoid universal high gloss, excessive saturation, flat albedo-only materials, and noisy normal detail.
-- Inspect materials under the actual environment lighting, not only a neutral preview sphere.
+Define response by physical category. Verify color spaces, normal orientation, UV scale, tiling and mip behavior. Use the installed engine's PBR workflow intentionally; PBR alone does not create good art. Reject plastic foliage, uniform roughness, noisy normal detail, excessive metallic values and uncontrolled specular highlights. Inspect bright, dark and grazing-light conditions.
 
-### Lighting
-- Establish the main light direction and time-of-day logic.
-- Add ambient/indirect fill so important forms remain readable.
-- Use shadows to ground objects and support depth, not as a substitute for contact or geometry.
-- Balance exposure across bright sky, foliage, skin, dark surfaces, and emissive effects.
-- Use fog and atmospheric perspective to separate distance layers.
-- Keep bloom, tone mapping, color grading, volumetrics, and screen-space effects restrained and purposeful.
-- Validate day/night or weather transitions if the game supports them.
+### Lighting and atmosphere
+Establish key light, ambient/environment fill and local lights deliberately. Preserve readable values; avoid crushed shadows or washed-out scenes. Fog supports depth, not concealment of missing geometry or weak composition. Bloom, grading, AO and volumetrics must solve a defined problem and fit the mobile budget. Check shadow acne, peter-panning, coverage changes, unstable bias and temporal shimmer in motion.
 
-### Atmosphere
-Fog, rain, wind, drifting leaves, dust, water, and ambient sound should reinforce the same environment state. Avoid unrelated particles everywhere. Effects should clarify weather, magic, movement, or interaction.
+### Effects and environmental motion
+Effects communicate a gameplay event or reinforce identity. Define scale, duration, timing, color, direction, density, audio relationship and cleanup. Keep particles, wind, cloth, foliage and weather coherent. Do not add glow, sparks, fog or shake merely to make the scene look elaborate. Effects must not obscure player, objective, UI or navigation.
 
-## 9. Visual effects and ability feedback
+### Required rendering and weather capability evaluation
 
-Every effect needs a gameplay purpose, visual hierarchy, timing, and performance budget.
+For projects whose approved art direction calls for a rich, cinematic real-time presentation, explicitly evaluate this rendering stack. These are **candidate capabilities to implement and art-direct**, not a checkbox list that must all be enabled at once. Each must earn its cost through a visible improvement in the fixed target frames and on the weakest supported device.
 
-Define an effect brief:
-- Trigger and owning gameplay event.
-- Start delay, duration, peak, fade, and cancellation behavior.
-- World/local coordinate space and attachment point.
-- Shape, color, motion, scale, and material.
-- Audio and camera feedback relationship.
-- Quality-tier behavior and reduced-motion/accessibility handling.
-- Cleanup and pooling/lifecycle requirements.
+1. **Detailed geometry**
+   - Build hero and framing assets with intentional primary, secondary and tertiary forms; use silhouette and screen-space importance to allocate detail.
+   - Geometry must have correct scale, grounding, normals, UVs, topology and deformation. Detail should remain readable at gameplay distance rather than becoming visual noise.
+   - Use LODs that preserve silhouette and material grouping. Do not inflate triangle counts where normal maps, material breakup or authored silhouettes solve the problem more efficiently.
 
-Build a consistent effect language for:
-- Interaction and gathering feedback.
-- Ability charge, activation, sustain, impact, and cooldown.
-- Healing, restoration, protection, or elemental effects.
-- Footsteps, dust, leaves, splashes, and environmental contact.
-- Weather, wind, ambient life, and zone transitions.
-- UI-linked feedback and objective confirmation.
+2. **PBR textures and material authoring**
+   - Use a consistent metallic-roughness workflow where supported by the chosen engine and asset pipeline.
+   - Validate base-color, tangent-space normal, metallic/roughness and ambient-occlusion inputs, channel packing, color spaces, UV scale, mipmaps and texture compression.
+   - Author material variation by surface type: bark, stone, soil, foliage, skin, cloth, leather, metal and wet surfaces must not share one generic response.
+   - Inspect under the actual lighting and at multiple distances. High-resolution maps are not automatically better; avoid noisy detail, tiling repetition and memory waste.
 
-Use a readable sequence: anticipation → action → result → fade/recovery. Distinguish friendly, dangerous, interactable, and environmental effects through shape, motion, timing, and color—not color alone. Keep particles and glow from obscuring the player, objective, or terrain.
+3. **Planar reflections**
+   - Use planar reflections selectively for surfaces where a clear reflected image materially improves the scene: calm water, polished floors or other deliberate mirror-like surfaces.
+   - Define reflection plane, clip plane, render list, update cadence, roughness/blur treatment and fallback behavior. Prevent self-reflection artifacts, clipping errors and reflected objects that should not appear.
+   - Planar reflection often requires an additional scene render and can be expensive on mobile. Restrict resolution, update frequency and reflected object set; compare measured GPU/frame-time cost against the visible gain.
+   - Do not enable planar reflections globally. If the target device cannot sustain them, use an art-directed lower-cost approximation such as environment probes/cubemaps or authored reflection cues.
 
-Avoid effects that are always active without a gameplay reason, excessive bloom, uniform particle sizes, identical looping motion, and effects that continue after their owner is disposed or the action is cancelled.
+4. **Emissive materials and bloom**
+   - Use emissive surfaces for actual light-emitting objects and readable focal accents, with controlled intensity and color.
+   - Bloom must be thresholded/controlled so only intended highlights contribute. Prevent broad halos, washed-out colors, UI contamination and loss of material contrast.
+   - Evaluate bloom enabled/disabled in identical captures. Keep it only when it improves focal hierarchy and remains stable at the target render scale.
+   - Where supported, prefer a selective emissive pipeline or layer/mask strategy over making every bright surface bloom.
 
-## 10. Diagnose visual flicker and instability
+5. **Volumetric fog**
+   - Use volumetric fog only when it adds directional light scattering, depth separation or a clear atmospheric effect that simpler fog cannot achieve.
+   - Control density, height, anisotropy/scattering, light interaction and temporal stability. Preserve navigation, landmarks, character readability and color hierarchy.
+   - Volumetric methods can be fill-rate and bandwidth intensive. Profile them on the weakest target; provide a quality-tier fallback using height/distance fog, layered cards or authored atmospheric gradients.
+   - Never use fog to hide missing geometry, poor terrain composition or insufficient distant assets.
 
-Never assume all flicker has one cause. Record a minimal reproduction and test these hypotheses separately:
+6. **Color grading and rain**
+   - Color grading is the final coherent transform for the approved palette and exposure, not a filter used to conceal weak materials or lighting. Preserve highlight detail, shadow readability, skin/material separation and accessibility contrast.
+   - Rain must have world-consistent scale, gravity, wind direction, density, depth and camera response. Avoid uniform screen-space streaks that look detached from the environment.
+   - Tie rain to world response where appropriate: wet-surface roughness/specular changes, puddles or ripples, splash particles, foliage/cloth motion, mist and audio cues. Add only the elements that support the scene and fit the budget.
+   - Validate transitions into/out of rain, interior shelter behavior if present, performance, particle overdraw and visual readability. Rain must not obscure objectives or make the camera view noisy.
 
-| Symptom | Possible cause | Discriminating checks |
-|---|---|---|
-| Thin leaves shimmer during camera movement | Temporal/spatial aliasing, alpha-tested foliage, undersampling | Compare opaque and alpha variants; inspect at fixed and moving camera; test supported AA modes |
-| Whole object or shadow crawls | Shadow-map resolution/filtering, bias, cascade or light-frustum instability | Temporarily disable shadows; compare object edges with shadow edges; inspect light/camera movement |
-| Two surfaces flash where they overlap | Z-fighting / depth precision | Inspect coplanar or near-coplanar surfaces, depth range, and geometry overlap |
-| Tree suddenly changes shape | LOD popping, impostor mismatch, culling bounds | Record approach/retreat path and exact switch distance; inspect bounds and transition logic |
-| Bright speckles move across a surface | Specular aliasing, normal-map detail, roughness or temporal sampling | Disable normal/specular contribution separately; inspect mipmaps and roughness |
-| Entire frame flashes or exposure pulses | Lighting, post-process, shader, resource, or state update | Capture frame timing and render passes; isolate post-processing and dynamic lighting |
 
-### Required diagnostic sequence
+7. **Production-quality 3D models**
+   - Use actual authored or properly licensed production models for hero characters, creatures, environment assets and focal props. Verify source provenance, license, topology, normals, UVs, scale, rigging/deformation and runtime import.
+   - Judge models in the intended camera, lighting and gameplay distance. Inspect silhouette, proportions, surface detail, grounding, material separation and animation—not just a turntable or marketplace thumbnail.
+   - Primitive or procedural stand-ins may support blockout and iteration, but must be explicitly labelled and cannot satisfy a final-asset requirement. Procedural models are acceptable only when they meet the same visual and technical bar as authored models.
 
-1. Capture the same scene and camera pose with the issue present.
-2. Record device, browser, engine version, graphics backend, resolution, quality settings, frame rate, and asset identifiers.
-3. Separate the affected layer: geometry, foliage alpha, material, shadow, LOD, post-processing, or whole frame.
-4. Test one hypothesis at a time. Disable or replace one feature temporarily only in a diagnostic build.
-5. Change one responsible variable at a time and compare identical camera paths.
-6. Re-test the suspected cause on the weakest target device.
-7. Add a regression capture/test or documented manual test.
-8. Report confirmed root cause, rejected hypotheses, and remaining uncertainty.
+8. **Procedural noise and natural variation**
+   - Use coherent, scale-aware noise for terrain elevation, material breakup, color variation, roughness variation, foliage distribution and other natural patterns.
+   - Choose noise type, frequency, amplitude, layering and domain based on the physical scale and material. Combine deterministic seeds with authored masks and constraints so results are reproducible and art-directed.
+   - Avoid high-frequency noise that reads as dirt or static, obvious tiled repetition, uniform random scatter, and noise that damages traversal, silhouettes or material readability.
+   - Validate noise at close, gameplay and distant views; use controlled A/B captures rather than adding noise to conceal weak geometry or textures.
 
-Do not randomly increase shadow resolution, change depth bias, disable all foliage, or switch antialiasing modes and call the result a fix. Do not change test thresholds or classifiers to make a visual test pass. If the issue cannot be reproduced, report it as unverified.
+9. **Roughness authoring**
+   - Treat roughness as a primary material-design control, not a default scalar. Define plausible roughness ranges and variation for each material category and weather/state.
+   - Verify roughness map channel, color-space handling, UV scale, mip behavior and compression in the actual runtime. Keep metallic and roughness semantics distinct and confirm packed-channel conventions.
+   - Inspect broad highlights, grazing angles, wet/dry transitions and motion for specular aliasing, plastic appearance, excessive gloss and unstable sparkle. Use filtering or reduced high-frequency map detail where needed.
 
-## 11. Platform quality and performance
+10. **Ambient occlusion (AO)**
+   - Use AO to reinforce local contact and crevice relationships such as feet-to-ground, object-to-ground, foliage overlap and architectural recesses.
+   - Tune radius, intensity, bias and distance to the actual world scale. Avoid dirty halos, black creases, excessive darkening, detached contact shadows and double-darkening when baked AO and runtime AO overlap.
+   - Confirm whether AO is baked, screen-space or another method, and verify its effect on dynamic objects, moving cameras and target hardware. Provide a lower-cost fallback when needed.
 
-Visual quality must be planned against the actual target device. Avoid universal triangle, texture, draw-call, or bone limits; derive budgets from profiling and device coverage.
+11. **HDRI sky and environment lighting**
+   - Select or author an HDR environment that supports the approved palette, time of day and material response. Verify horizon, sun direction, cloud/sky appearance, exposure and reflected environment agree with the visible scene.
+   - Separate sky appearance from environment-lighting intensity where the engine supports it. Check tone mapping, rotation, intensity, color-space/format, mip levels and reflection behavior.
+   - Avoid a bright or dramatic sky that produces mismatched ground lighting, clipped highlights or incorrect reflections. Provide a compatible lower-resolution or simpler sky/environment fallback for mobile tiers.
 
-Measure:
-- CPU and GPU frame time where available; average FPS alone is insufficient.
-- Frame-time percentiles and long-frame frequency.
-- Draw calls, visible triangles, material switches, overdraw, shadow casters, and active instances.
-- Texture dimensions, formats, decoded/GPU memory estimates, and asset download/decode time.
-- Scene load time, memory peaks, garbage collection, and repeated scene lifecycle behavior.
-- Sustained performance and thermal behavior on mobile.
-- Quality and stability at the real display resolution.
+12. **Soft shadows**
+   - Choose shadow softness according to light size, world scale and art direction; do not blur every shadow equally.
+   - Validate contact, penumbra, direction, bias, resolution, cascade/coverage transitions and temporal stability. Avoid detached shadows, acne, peter-panning, excessive blur and shimmering during camera movement.
+   - Measure shadow-map resolution, filtering and caster count on the weakest target. Use selective shadow casters, distance limits and quality-tier fallbacks rather than globally expensive settings.
 
-Use quality tiers only if the game has a real settings system. Preserve core silhouette, gameplay readability, and material identity at lower tiers. Scale expensive shadows, foliage density, particle counts, post-processing, and distant detail based on measured cost. Never use a low preset as an excuse for missing or unfinished assets.
+13. **Particle systems**
+   - Give each system a defined gameplay or atmospheric purpose, with authored shape, scale, spawn distribution, velocity, acceleration, lifetime, color, opacity, lighting and motion.
+   - Control particle count, overdraw, transparency sorting, update cost and cleanup. Avoid constant confetti-like emission, identical sprites, screen-filling noise and effects that obscure characters, objectives or UI.
+   - Inspect at the real camera distance and during motion. Measure worst-case simultaneous systems and provide scalable density/quality tiers.
 
-Optimization order:
-1. Remove unused assets, duplicate work, unnecessary render passes, and invisible objects.
-2. Reduce avoidable material changes and excessive transparency/overdraw.
-3. Reuse geometry and materials where visually appropriate.
-4. Add or tune LODs and culling based on camera evidence.
-5. Compress/resize textures and select formats supported by the target devices.
-6. Scale shadow and post-process cost after controlled visual comparison.
-7. Re-run the same workload and compare multiple captures.
+14. **Subsurface scattering (SSS)**
+   - Evaluate SSS selectively for materials where light transport beneath the surface is visible and appropriate, such as skin, leaves, wax or other translucent materials.
+   - Use physically and stylistically plausible scattering color, scale, thickness and lighting response. Ensure thickness data and mesh scale are valid where required by the implementation.
+   - Avoid waxy skin, glowing foliage, color bleeding and excessive blur. Compare against a well-authored non-SSS material; keep SSS only when the improvement is clear in the actual runtime and affordable on target hardware.
 
-## 12. Babylon.js and browser 3D notes
+15. **Volumetric light and light shafts**
+   - Use volumetric lighting to establish a specific directional-light or atmospheric moment, with believable source direction, occlusion, scattering, density and falloff.
+   - Prevent shafts from appearing detached from their light source, passing through opaque geometry incorrectly, flickering with camera motion or washing out scene contrast.
+   - Profile fill rate, resolution, temporal accumulation and overdraw. Restrict volumes/lights and provide non-volumetric alternatives such as authored light cards or simpler atmospheric cues on weaker devices.
 
-This section is a workflow, not a substitute for version-matched API documentation.
+### Rendering-stack integration gate
 
-1. Read exact `@babylonjs/core`, loader, and related package versions from the lockfile.
-2. Preserve the project's current engine, scene, asset loader, and render-loop ownership.
-3. Confirm glTF/GLB import results: hierarchy, transforms, materials, textures, skeletons, animation groups, and bounds.
-4. Inspect engine capabilities and selected WebGL/WebGPU backend on the target browser/device.
-5. Review antialiasing and post-processing as a controlled set of alternatives. MSAA, FXAA, and TAA have different costs and artifacts; availability and behavior depend on backend and version.
-6. Validate shadow map configuration, filtering, bias, light frustum, and shadow-caster lists. Soft filters can have different performance and stability characteristics.
-7. Use instances/thin instances for repeated vegetation only after verifying per-instance variation, bounds, animation, shadow behavior, and disposal.
-8. Use animation groups and supported blending for imported character clips; map them into the existing state machine.
-9. Check context loss, device resume, resize, orientation, asset disposal, and low-memory behavior.
-10. Test a clean production bundle on the actual target device.
+Before shipping any of these effects, record for each feature:
+- visual purpose and which target frame it improves;
+- engine/API and exact version verified;
+- implementation scope and quality-tier fallback;
+- GPU/frame-time and memory measurements before/after on target hardware;
+- temporal artifacts, clipping, aliasing and readability checks;
+- evidence that the visual gain is worth the performance cost.
 
-Official documentation:
-- Babylon.js PBR materials: https://doc.babylonjs.com/features/featuresDeepDive/materials/using/introToPBR
+The complete stack is not a universal preset. Build a balanced scene with the few capabilities that serve its art direction; never sacrifice stable frame pacing, gameplay readability or core asset quality to keep an expensive effect enabled.
+
+## 8. Babylon.js and browser 3D notes
+
+These are patterns, not permission to ignore the project's installed version or architecture:
+- Prefer a maintained glTF 2.0/GLB pipeline for meshes, PBR materials, skeletons, morph targets and animations where suitable. Verify the exported runtime file, not only the DCC scene.
+- Confirm loader registration/import path and dependency version from the lockfile. Avoid duplicate loaders and unpinned production CDNs.
+- Inspect imported hierarchy, transforms, coordinate system, scale, bounds, material slots, texture paths, skeleton, animation groups and disposal.
+- Use PBR intentionally; metallic-roughness values and texture channels must match the asset pipeline.
+- Use instances/thin instances, LOD, shared materials, frozen static transforms/materials, frustum/occlusion techniques and shadow filtering only when supported and measured.
+- Avoid uncontrolled transparent foliage overdraw. Compare alpha-test, alpha-blend and opaque-card strategies in the target camera; inspect shimmer and edges in motion.
+- Profile CPU/GPU separately: draw calls, visible triangles, shader/material count, texture memory, overdraw, shadow cost, frame-time percentiles, load time and device memory.
+- Consider code splitting for large optional systems/assets when it improves first load without destabilizing startup.
+- Handle WebGL context loss/browser lifecycle when required by the product.
+- Do not add a renderer, post-process pipeline, loader or asset format just because an example uses it. Prove the existing approach is insufficient first.
+
+Official Babylon.js references (verify against installed version):
+- glTF preparation/export: https://doc.babylonjs.com/preparingArtForBabylon/dccToGltf
+- glTF import: https://doc.babylonjs.com/features/featuresDeepDive/importers/glTF/
+- PBR: https://doc.babylonjs.com/features/featuresDeepDive/materials/using/introToPBR
+- Scene optimization: https://doc.babylonjs.com/features/featuresDeepDive/scene/optimize_your_scene/
+- Shadows/troubleshooting: https://doc.babylonjs.com/features/featuresDeepDive/lights/shadows
+
+## 9. Diagnose visual defects with controlled tests
+
+For flicker, shimmer, popping, z-fighting, shadow instability, clipping, banding, aliasing or material noise:
+1. Capture a reproducible clip and note camera path, device, browser, backend, quality tier and scene state.
+2. Classify when/where it appears: static vs moving camera, near vs far, bright vs dark, one material vs all, one device vs all.
+3. List competing hypotheses; do not prematurely choose a cause.
+4. Design the smallest A/B test isolating one variable.
+5. Change one variable only; preserve thresholds/classifiers unless explicitly authorized.
+6. Compare identical camera, exposure, resolution, scene state and device.
+7. Record result, regression risk and whether the hypothesis was supported.
+
+Possible causes include depth precision/z-fighting, alpha coverage/overdraw, shadow precision/bias, LOD transitions, mip filtering, specular aliasing, geometry overlap, skinning and device GPU behavior. They remain hypotheses until tested.
+
+## 10. Fixed visual review protocol
+
+Every meaningful visual milestone produces a review pack:
+- approved target board and art-direction brief revision;
+- exact commit/build, engine version and asset-manifest revision;
+- device/browser/GPU/backend, resolution, orientation and quality settings;
+- fixed camera identifiers and matching screenshots;
+- short video for animation, camera movement, LOD and environmental motion;
+- asset inventory/provenance and placeholder list;
+- performance measurements with methodology;
+- scorecard and defect IDs.
+
+Required views:
+1. Normal gameplay with player, route and objective.
+2. Environment establishing view.
+3. Hero character close and gameplay-distance views.
+4. Hero prop/interactable close and gameplay-distance views.
+5. Movement/interaction clip.
+6. Distant composition and LOD approach/retreat clip.
+7. Worst-case representative scene with effects/vegetation/lighting.
+
+Compare side by side against approved targets. Missing views are NOT REVIEWED; success cannot be inferred from another angle.
+
+## 11. Visual acceptance scorecard
+
+Score each applicable category 0–4:
+- **0 Missing/broken:** absent, unusable, visibly broken or contradicts brief.
+- **1 Placeholder/weak:** generic, unfinished, incoherent or below target.
+- **2 Prototype:** readable and functional but not at approved production target.
+- **3 Meets target:** coherent and polished at gameplay distance, no major visible defects.
+- **4 Strong:** distinctive and refined across required views and motion.
+
+Categories:
+1. Art-direction coherence.
+2. Composition and visual hierarchy.
+3. Terrain/environment forms.
+4. Vegetation/architecture silhouette variety.
+5. Hero character/creature.
+6. Hero props/interactables.
+7. Materials/textures.
+8. Lighting/shadows/atmosphere.
+9. Animation/deformation.
+10. VFX/environmental motion.
+11. Distance/LOD stability.
+12. UI/readability where applicable.
+13. Target-device visual stability/performance.
+
+**Pass criteria:** every applicable category is at least 3; no critical blocker remains; no required final asset is a placeholder; target frames are reviewed at gameplay distance; target-device evidence exists for the supported tier; measured performance meets project budget without visually destructive downgrades; and the owner/reviewer accepts the review pack.
+
+A category may be N/A only with a written reason. Missing device/capture is BLOCKED, not N/A. A 2 is not a production pass. Do not average away a failing category.
+
+Outcomes:
+- **PASS:** all applicable criteria met with evidence.
+- **FAIL:** evidence shows one or more unmet criteria or blockers.
+- **BLOCKED:** required evidence/device/asset/license/approval unavailable.
+- **NOT REVIEWED:** no valid review performed.
+
+Automation can validate deterministic facts (asset presence, manifest fields, dimensions, mesh/material/texture budgets, naming, capture generation and artifact upload). It cannot determine beauty, cohesion, expression, composition or animation quality. Human visual review is mandatory.
+
+## 12. Production loop and stop rules
+
+For each major visual system:
+1. State the player-visible defect or target gap.
+2. Identify affected assets/views and competing causes.
+3. Choose the smallest high-impact change.
+4. Implement without unrelated changes.
+5. Capture the same fixed views and device measurements.
+6. Compare baseline and approved target.
+7. Update scorecard and defect list.
+8. Keep, revise or revert based on evidence.
+
+Stop expansion if the vertical slice fails, hero assets remain placeholders, style consistency breaks, the target device cannot sustain the presentation, provenance is unknown, or review evidence is missing. Do not compensate for weak foundations with more content, particles, bloom, saturation or geometry.
+
+## 13. Required deliverables and reporting
+
+Produce an approved ART-DIRECTION brief, reference board with source/license notes, asset manifest, fixed camera/capture definitions, before/after screenshots/video, scorecard, defect list, target-device performance record, known limitations and blocked checks.
+
+The final report states exact commit/build reviewed, implementation, evidence inspected, category scores and gate outcome, automated checks and limits, device/browser tests actually performed, remaining placeholders/license questions/visual defects, and what remains unverified.
+
+Never claim "AAA", "production quality", "polished", "mobile optimized", "visually verified" or "skill validated" without the required evidence.
+
+## 14. Benchmark principles
+
+Use these games as studies of transferable principles, not promises that a small team can reproduce their production budgets:
+- Genshin Impact: scalable identity, controlled color, readable forms, lighting and atmosphere across platforms.
+- The Legend of Zelda: Breath of the Wild: silhouette clarity, landmarks, color grouping, traversal readability and restraint.
+- Ghost of Tsushima: coherent wind and environmental motion across foliage, cloth and effects.
+- Tchia: animation transitions, responsiveness and a coherent small-team identity.
+- Valheim: intentional low-poly style can be cohesive; accidental low detail is not art direction.
+- Enshrouded: terrain, vegetation, distance detail, biome lighting and iterative runtime review; visible instability must be diagnosed.
+
+## 15. Source references
+
+Official technical documentation:
+- Babylon.js glTF preparation/export: https://doc.babylonjs.com/preparingArtForBabylon/dccToGltf
+- Babylon.js glTF importer: https://doc.babylonjs.com/features/featuresDeepDive/importers/glTF/
+- Babylon.js PBR: https://doc.babylonjs.com/features/featuresDeepDive/materials/using/introToPBR
+- Babylon.js scene optimization: https://doc.babylonjs.com/features/featuresDeepDive/scene/optimize_your_scene/
 - Babylon.js shadows: https://doc.babylonjs.com/features/featuresDeepDive/lights/shadows
-- Babylon.js mesh LOD: https://doc.babylonjs.com/features/featuresDeepDive/mesh/LOD
-- Babylon.js instances: https://doc.babylonjs.com/features/featuresDeepDive/mesh/copies/instances
-- Babylon.js animation: https://doc.babylonjs.com/features/featuresDeepDive/animation/
-- Babylon.js default rendering pipeline: https://doc.babylonjs.com/features/featuresDeepDive/postProcesses/defaultRenderingPipeline
-- Babylon.js glTF import: https://doc.babylonjs.com/features/featuresDeepDive/importers/glTF/
 
-Check each API against the installed version. Documentation links may evolve; do not claim an API or rendering feature is verified until it has been checked and tested in the target project.
-
-## 13. Visual acceptance gates
-
-A project should not be called visually finished until each applicable gate has evidence.
-
-| Gate | Pass evidence |
-|---|---|
-| Art direction | Approved brief; consistent silhouette, palette, material, lighting, and detail rules |
-| Environment | Gameplay-camera captures show authored macro/mid/fine structure and readable landmarks |
-| Vegetation | Multiple intentional silhouettes; close/mid/far views; no obvious repetition or unstable transitions |
-| Character | Reimported model passes material, deformation, clipping, and gameplay-distance review |
-| Animation | Required clips and transitions pass normal and low-frame-rate review |
-| Materials/lighting | Representative surfaces read correctly under runtime lighting; no distracting instability |
-| VFX | Trigger, timing, readability, cleanup, and accessibility behavior verified |
-| Stability | Flicker/artifacts reproduced, diagnosed, and regression-checked or explicitly marked unresolved |
-| Performance | Measurements from representative scenes on the weakest supported target |
-| Integration | Clean production build loads assets without missing-resource or lifecycle errors |
-| Provenance | Asset origin, license, creator, modifications, and attribution requirements recorded |
-
-For every gate, use one of: **pass**, **fail**, **blocked**, or **not tested**. A still image cannot prove animation, lifecycle, performance, or stability. CI passing does not prove visual quality unless the CI job actually performs the relevant visual/runtime checks and retains reviewable evidence.
-
-## 14. Required visual review pack
-
-For each milestone, retain:
-- Fixed-camera screenshots: close, gameplay, and distant views.
-- Short camera-motion capture for foliage, shadows, LOD, and animation.
-- Character turntable and representative animation clips.
-- Before/after captures with identical camera, resolution, settings, and lighting.
-- Device/build/engine/backend metadata.
-- Asset manifest and provenance.
-- Performance measurements and quality-tier settings.
-- Failed cases, known limitations, and untested checks.
-
-Name files consistently, for example:
-`zone-01_tree-oak_gameplay_before.png`,
-`zone-01_tree-oak_gameplay_after.png`,
-`player_walk_side_device-android.mp4`.
-
-Do not select only flattering screenshots. Keep representative failures and edge cases.
-
-## 15. Common production mistakes to prevent
-
-- Treating a playable prototype as a visually finished game.
-- Leaving placeholder or primitive assets in a release path.
-- Repeating one tree mesh with only random rotation/scale.
-- Building a sphere canopy without visible branch structure or species identity.
-- Using flat terrain and relying on fog/bloom to create depth.
-- Mixing incompatible art styles across characters, props, terrain, and UI.
-- Adding high-detail assets without considering the gameplay camera.
-- Making characters with a good still pose but weak deformation and transitions.
-- Treating a folder of animation clips as a complete animation system.
-- Adding particles and glow without gameplay meaning, hierarchy, or cleanup.
-- Applying expensive rendering effects before profiling the target device.
-- Fixing visual flicker by guessing or changing multiple variables at once.
-- Treating LODs, shadows, and transparency as independent from one another.
-- Declaring visual acceptance from source inspection, a concept image, or a green CI badge alone.
-- Optimizing away the intended art direction without recording the quality tradeoff.
-- Copying a reference game's recognizable assets or style too literally.
-
-## 16. Deliverables and reporting
-
-A completed visual-quality milestone should provide:
-- Art-direction brief and reference notes.
-- Asset inventory and provenance manifest.
-- Runtime captures and short motion evidence.
-- Before/after comparison using identical settings.
-- Performance results from named device/build/settings.
-- Acceptance-gate status with evidence links.
-- Confirmed root causes and rejected hypotheses for visual defects.
-- Remaining limitations and items not tested.
-
-Use precise status language. “Looks better” is feedback, not verification. “Verified on Android” requires an actual Android runtime test. “No flicker” requires a documented camera-motion test over the relevant scene and settings.
-
-## Research and provenance
-
-This is original guidance written for this repository. No third-party skill text or game assets are copied.
-
-Reviewed design/production references:
-- HoYoverse/Genshin development and rendering presentation (multi-platform art standards, lighting, shadowing, atmosphere): https://www.hoyolab.com/article/19042179
-- Sucker Punch / PlayStation Blog, Ghost of Tsushima visual effects and shared wind system: https://blog.playstation.com/2020/07/17/ghost-of-tsushima-the-visual-effects-of-tsushima/
-- Game Informer interview on Breath of the Wild's visual direction and readability: https://www.gameinformer.com/b/features/archive/2017/03/06/the-art-of-the-legend-of-zelda-breath-of-the-wild.aspx
-- Unreal Engine interview with the Tchia team on art direction and locomotion: https://www.unrealengine.com/en-US/developer-interviews/how-awaceb-used-unreal-engine-to-bring-the-world-of-tchia-to-life
-- Keen Games / Enshrouded official updates on environment, lighting, distant detail, and visual fixes: https://www.enshrouded.com/news
-- NVIDIA GDC presentation on hashed alpha testing and temporal artifacts: https://research.nvidia.com/sites/default/files/pubs/2017-07_The-Surprising-Effectiveness/nvstoc.pdf
-
-Research sources support the design observations and investigation leads; they do not prove that a particular project has the same implementation or defect. Verify all technical behavior in the target engine/version.
+Research background: Genshin Impact visual/platform discussions; Nintendo developer interviews on Breath of the Wild; PlayStation developer material on Ghost of Tsushima environmental effects; Tchia developer interviews; Enshrouded official development updates; Valheim developer/art-direction discussions. Re-check primary sources before making specific technical claims. Do not treat benchmark observations as implementation specifications. Verify APIs against the exact project version.

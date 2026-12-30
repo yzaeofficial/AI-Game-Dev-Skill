@@ -22,6 +22,12 @@ See [Evidence-driven Game Debugging](../skills/debugging/SKILL.md).
 
 ## 2. Game design
 
+- Establish a distinct player fantasy, core loop, name, visual identity and interface for each project.
+- Compare new concepts against previous studio projects and redesign repeated templates before implementation.
+- Derive UI hierarchy from player tasks instead of copying a familiar HUD.
+
+See [Game Originality and Product Identity](../skills/design/GAME-ORIGINALITY-AND-IDENTITY.md) and [Gameplay Benchmarking and Failure Analysis](../skills/design/GAMEPLAY-BENCHMARK-AND-FAILURE-ANALYSIS.md) for reference-game research, design comparisons, boredom diagnosis and validation.
+
 - Specify mechanics, rules, feedback, progression, and failure/retry loops.
 - Map player actions to game-state changes and feedback.
 - Check genre conventions without treating them as mandatory templates.
@@ -58,7 +64,7 @@ See [Game Environment Art](../skills/environment-art/SKILL.md).
 - Diagnose flicker and instability with controlled, single-variable tests.
 - Gate visual completion on runtime evidence and target-device performance, not source inspection or a green CI badge.
 
-See [Visual Quality and Presentation Production](../skills/visual-quality/SKILL.md).
+See [Visual Quality and Presentation Production](../skills/visual-quality/SKILL.md). Apply its [visual quality gate](VISUAL-QUALITY-GATE.md) and record evidence for every major milestone.
 
 ## 3. Architecture and foundations
 
