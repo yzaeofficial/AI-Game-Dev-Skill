@@ -58,7 +58,7 @@ See [Game Environment Art](../skills/environment-art/SKILL.md).
 - Diagnose flicker and instability with controlled, single-variable tests.
 - Gate visual completion on runtime evidence and target-device performance, not source inspection or a green CI badge.
 
-See [Visual Quality and Presentation Production](../skills/visual-quality/SKILL.md).
+See [Visual Quality and Presentation Production](../skills/visual-quality/SKILL.md). Apply its [visual quality gate](VISUAL-QUALITY-GATE.md) and record evidence for every major milestone.
 
 ## 3. Architecture and foundations
 
