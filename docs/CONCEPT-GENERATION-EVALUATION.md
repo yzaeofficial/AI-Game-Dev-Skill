@@ -97,7 +97,7 @@ A complete portfolio PASS cannot be awarded until TAGBOUND's pitch, loop and rep
 
 ## 5. Candidate quality review
 
-Scores: 0 = weak; 1 = adequate; 2 = strong. Scores are provisional design judgments, not player-test results.
+Scores: 0 = weak; 1 = adequate; 2 = strong. Scores are provisional desk judgments, not player-test results. A score of 1 marks a real risk that must be addressed in the prototype.
 
 | Candidate | Clarity | Agency | Distinctiveness | Prototypeability | Scope fit |
 |---|---:|---:|---:|---:|---:|
@@ -105,7 +105,7 @@ Scores: 0 = weak; 1 = adequate; 2 = strong. Scores are provisional design judgme
 | The Missing Minute | 2 | 2 | 2 | 2 | 2 |
 | Service Window | 2 | 2 | 2 | 2 | 2 |
 
-**Trade-offs:** Switchyard offers immediately legible spatial/timing puzzles. The Missing Minute offers a distinctive information-reasoning loop but needs careful authored case content and fair feedback. Service Window offers systemic replayability but requires tuning the simulation so the best strategy is not obvious or arbitrary.
+**Trade-offs:** Switchyard offers immediately legible spatial/timing puzzles and a tightly bounded prototype. The Missing Minute has strong clarity and distinctiveness, but player agency depends on fair evidence design; authored cases and feedback raise content cost. Service Window offers systemic replayability, but simulation tuning and balancing make a convincing slice harder and increase scope risk.
 
 No candidate is selected. The owner should choose the direction before implementation. The evaluation must not silently choose the easiest concept.
 
