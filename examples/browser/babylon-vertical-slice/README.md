@@ -21,6 +21,7 @@ Requires Node.js 20+ and npm.
 npm ci
 npm test
 npm run build
+npm run report:bundle
 npx playwright install chromium
 npm run test:e2e
 npm run dev
@@ -44,7 +45,8 @@ Open the Vite URL in a browser. Desktop: WASD/arrow keys to move, Space to jump,
 - `npm test`: **PASS** (4 Node tests) in GitHub Actions.
 - `npm run build`: **PASS** in GitHub Actions.
 - TypeScript typecheck: **NOT CONFIGURED** (the sample is JavaScript).
-- Build output: 50 JavaScript assets totaling approximately **2.40 MB (592 KB gzip)** plus a **2.09 MB (664 KB gzip)** Havok WASM binary. The deferred game entry is about **1.61 MB (409 KB gzip)**; the landing entry is about **0.20 KB** and the landing HTML is about **1.08 KB (0.58 KB gzip)**. Vite still warns that the game entry exceeds 500 KB. The game payload and request fan-out remain optimization work; do not treat this sample as mobile-payload optimized.
+- Build output baseline: 50 JavaScript assets totaling approximately **2.40 MB (592 KB gzip)** plus a **2.09 MB (664 KB gzip)** Havok WASM binary. The deferred game entry is about **1.61 MB (409 KB gzip)**; the landing entry is about **0.20 KB** and the landing HTML is about **1.08 KB (0.58 KB gzip)**. Vite still warns that the game entry exceeds 500 KB. These are baseline measurements, not a claim that the sample is mobile-payload optimized.
+- `npm run report:bundle`: **NEW** deterministic report of raw, gzip, and Brotli sizes for generated JS, WASM, CSS, and HTML assets, plus the ten largest JavaScript assets. Gzip/Brotli values are offline compression estimates, not measured CDN transfer sizes. CI runs this report after each production build.
 - `npm run test:e2e`: **PASS** (2 Playwright tests against the Vite production preview) in [run #52467024435](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52467024435). Desktop Chromium verifies keyboard movement; Pixel 7 mobile emulation verifies joystick movement. Both verify lazy page loading, Havok WASM MIME type, WebGL context, rendered frames, and no uncaught page errors. Screenshots are retained as CI artifacts.
 - Physical Android Chrome / iOS Safari: **NOT RUN**.
 
