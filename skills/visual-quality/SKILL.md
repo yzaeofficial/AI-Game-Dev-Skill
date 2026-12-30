@@ -1,7 +1,7 @@
 ---
 name: visual-quality-production
 description: Enforce a reference-led production workflow for coherent, polished real-time game visuals; build and verify art, assets, animation, lighting, and target-device quality instead of treating visual features or green CI as proof.
-status: production-workflow-v2
+status: revised; practical-validation: pending
 engines: engine-neutral; Babylon.js and glTF implementation notes; adapt to inspected engine/version
 ---
 
