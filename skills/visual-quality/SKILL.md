@@ -192,6 +192,53 @@ For projects whose approved art direction calls for a rich, cinematic real-time 
    - Tie rain to world response where appropriate: wet-surface roughness/specular changes, puddles or ripples, splash particles, foliage/cloth motion, mist and audio cues. Add only the elements that support the scene and fit the budget.
    - Validate transitions into/out of rain, interior shelter behavior if present, performance, particle overdraw and visual readability. Rain must not obscure objectives or make the camera view noisy.
 
+
+7. **Production-quality 3D models**
+   - Use actual authored or properly licensed production models for hero characters, creatures, environment assets and focal props. Verify source provenance, license, topology, normals, UVs, scale, rigging/deformation and runtime import.
+   - Judge models in the intended camera, lighting and gameplay distance. Inspect silhouette, proportions, surface detail, grounding, material separation and animation—not just a turntable or marketplace thumbnail.
+   - Primitive or procedural stand-ins may support blockout and iteration, but must be explicitly labelled and cannot satisfy a final-asset requirement. Procedural models are acceptable only when they meet the same visual and technical bar as authored models.
+
+8. **Procedural noise and natural variation**
+   - Use coherent, scale-aware noise for terrain elevation, material breakup, color variation, roughness variation, foliage distribution and other natural patterns.
+   - Choose noise type, frequency, amplitude, layering and domain based on the physical scale and material. Combine deterministic seeds with authored masks and constraints so results are reproducible and art-directed.
+   - Avoid high-frequency noise that reads as dirt or static, obvious tiled repetition, uniform random scatter, and noise that damages traversal, silhouettes or material readability.
+   - Validate noise at close, gameplay and distant views; use controlled A/B captures rather than adding noise to conceal weak geometry or textures.
+
+9. **Roughness authoring**
+   - Treat roughness as a primary material-design control, not a default scalar. Define plausible roughness ranges and variation for each material category and weather/state.
+   - Verify roughness map channel, color-space handling, UV scale, mip behavior and compression in the actual runtime. Keep metallic and roughness semantics distinct and confirm packed-channel conventions.
+   - Inspect broad highlights, grazing angles, wet/dry transitions and motion for specular aliasing, plastic appearance, excessive gloss and unstable sparkle. Use filtering or reduced high-frequency map detail where needed.
+
+10. **Ambient occlusion (AO)**
+   - Use AO to reinforce local contact and crevice relationships such as feet-to-ground, object-to-ground, foliage overlap and architectural recesses.
+   - Tune radius, intensity, bias and distance to the actual world scale. Avoid dirty halos, black creases, excessive darkening, detached contact shadows and double-darkening when baked AO and runtime AO overlap.
+   - Confirm whether AO is baked, screen-space or another method, and verify its effect on dynamic objects, moving cameras and target hardware. Provide a lower-cost fallback when needed.
+
+11. **HDRI sky and environment lighting**
+   - Select or author an HDR environment that supports the approved palette, time of day and material response. Verify horizon, sun direction, cloud/sky appearance, exposure and reflected environment agree with the visible scene.
+   - Separate sky appearance from environment-lighting intensity where the engine supports it. Check tone mapping, rotation, intensity, color-space/format, mip levels and reflection behavior.
+   - Avoid a bright or dramatic sky that produces mismatched ground lighting, clipped highlights or incorrect reflections. Provide a compatible lower-resolution or simpler sky/environment fallback for mobile tiers.
+
+12. **Soft shadows**
+   - Choose shadow softness according to light size, world scale and art direction; do not blur every shadow equally.
+   - Validate contact, penumbra, direction, bias, resolution, cascade/coverage transitions and temporal stability. Avoid detached shadows, acne, peter-panning, excessive blur and shimmering during camera movement.
+   - Measure shadow-map resolution, filtering and caster count on the weakest target. Use selective shadow casters, distance limits and quality-tier fallbacks rather than globally expensive settings.
+
+13. **Particle systems**
+   - Give each system a defined gameplay or atmospheric purpose, with authored shape, scale, spawn distribution, velocity, acceleration, lifetime, color, opacity, lighting and motion.
+   - Control particle count, overdraw, transparency sorting, update cost and cleanup. Avoid constant confetti-like emission, identical sprites, screen-filling noise and effects that obscure characters, objectives or UI.
+   - Inspect at the real camera distance and during motion. Measure worst-case simultaneous systems and provide scalable density/quality tiers.
+
+14. **Subsurface scattering (SSS)**
+   - Evaluate SSS selectively for materials where light transport beneath the surface is visible and appropriate, such as skin, leaves, wax or other translucent materials.
+   - Use physically and stylistically plausible scattering color, scale, thickness and lighting response. Ensure thickness data and mesh scale are valid where required by the implementation.
+   - Avoid waxy skin, glowing foliage, color bleeding and excessive blur. Compare against a well-authored non-SSS material; keep SSS only when the improvement is clear in the actual runtime and affordable on target hardware.
+
+15. **Volumetric light and light shafts**
+   - Use volumetric lighting to establish a specific directional-light or atmospheric moment, with believable source direction, occlusion, scattering, density and falloff.
+   - Prevent shafts from appearing detached from their light source, passing through opaque geometry incorrectly, flickering with camera motion or washing out scene contrast.
+   - Profile fill rate, resolution, temporal accumulation and overdraw. Restrict volumes/lights and provide non-volumetric alternatives such as authored light cards or simpler atmospheric cues on weaker devices.
+
 ### Rendering-stack integration gate
 
 Before shipping any of these effects, record for each feature:
