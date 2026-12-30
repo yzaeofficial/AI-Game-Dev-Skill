@@ -13,6 +13,7 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 
 | Skill / guide | Purpose |
 |---|---|
+| [Game originality and product identity](skills/design/GAME-ORIGINALITY-AND-IDENTITY.md) | Distinct concepts and gameplay loops, naming, art direction, UI identity, portfolio similarity audits and originality gates. |
 | [Visual quality and presentation production](skills/visual-quality/SKILL.md) | Art direction, environment and tree detail, character quality, animation, materials, lighting, VFX, flicker diagnosis, mobile performance, and visual acceptance. |
 | [Visual quality gate](docs/VISUAL-QUALITY-GATE.md) | Fixed evidence requirements, review scorecard, blockers, and PASS/FAIL/BLOCKED outcomes for visual milestones. |
 | [Game character development](skills/characters/SKILL.md) | Character identity and design, modeling, rigging, animation, engine integration, and mobile verification. |

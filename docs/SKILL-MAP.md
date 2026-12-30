@@ -22,6 +22,12 @@ See [Evidence-driven Game Debugging](../skills/debugging/SKILL.md).
 
 ## 2. Game design
 
+- Establish a distinct player fantasy, core loop, name, visual identity and interface for each project.
+- Compare new concepts against previous studio projects and redesign repeated templates before implementation.
+- Derive UI hierarchy from player tasks instead of copying a familiar HUD.
+
+See [Game Originality and Product Identity](../skills/design/GAME-ORIGINALITY-AND-IDENTITY.md).
+
 - Specify mechanics, rules, feedback, progression, and failure/retry loops.
 - Map player actions to game-state changes and feedback.
 - Check genre conventions without treating them as mandatory templates.

@@ -21,6 +21,8 @@ This workflow cannot guarantee professional art by itself. It reduces avoidable 
 
 ## 0. Route to specialist skills
 
+Before establishing art direction for a new game, apply [Game Originality and Product Identity](../design/GAME-ORIGINALITY-AND-IDENTITY.md). It is the upstream gate for concept, naming, visual identity and UI differentiation; visual polish is not a substitute for a distinct game.
+
 Apply relevant companion skills rather than duplicating their technical procedures:
 - Character design, rigging, deformation and integration: [Game Character Development](../characters/SKILL.md).
 - Terrain, vegetation, zone composition and environment states: [Game Environment Art](../environment-art/SKILL.md).
