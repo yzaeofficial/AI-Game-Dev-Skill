@@ -102,8 +102,8 @@ Scores: 0 = weak; 1 = adequate; 2 = strong. Scores are provisional desk judgment
 | Candidate | Clarity | Agency | Distinctiveness | Prototypeability | Scope fit |
 |---|---:|---:|---:|---:|---:|
 | Switchyard | 2 | 2 | 2 | 2 | 2 |
-| The Missing Minute | 2 | 2 | 2 | 2 | 2 |
-| Service Window | 2 | 2 | 2 | 2 | 2 |
+| The Missing Minute | 2 | 1 | 2 | 2 | 1 |
+| Service Window | 2 | 2 | 2 | 1 | 1 |
 
 **Trade-offs:** Switchyard offers immediately legible spatial/timing puzzles and a tightly bounded prototype. The Missing Minute has strong clarity and distinctiveness, but player agency depends on fair evidence design; authored cases and feedback raise content cost. Service Window offers systemic replayability, but simulation tuning and balancing make a convincing slice harder and increase scope risk.
 
