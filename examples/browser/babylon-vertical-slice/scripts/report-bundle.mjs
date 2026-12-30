@@ -1,8 +1,7 @@
-import { readdir, readFile, stat } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join, relative } from "node:path";
 import { gzipSync, brotliCompressSync, constants } from "node:zlib";
 
-const root = new URL("../dist/", import.meta.url);
 const rootPath = new URL("../dist/", import.meta.url).pathname;
 
 async function walk(directory) {
