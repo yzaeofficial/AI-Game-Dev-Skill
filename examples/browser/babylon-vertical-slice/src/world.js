@@ -140,10 +140,20 @@ export async function createGame(engine, canvas, physicsPlugin) {
 
   const camera = new ArcRotateCamera("follow-camera", -Math.PI / 2, 1.05, 11, new Vector3(0, 1, 0), scene);
   camera.lowerRadiusLimit = 6;
-  camera.upperRadiusLimit = 18;
+  camera.upperRadiusLimit = 24;
   camera.wheelPrecision = 55;
   camera.panningSensibility = 0;
   camera.attachControl(canvas, true);
+
+  // Portrait screens need more camera distance to keep the play space readable.
+  // Re-evaluate on orientation/viewport changes without disabling manual zoom.
+  const updateCameraFraming = () => {
+    const aspect = engine.getRenderWidth() / Math.max(1, engine.getRenderHeight());
+    camera.radius = aspect < 0.8 ? 17 : 11;
+    canvas.dataset.cameraRadius = camera.radius.toFixed(2);
+  };
+  updateCameraFraming();
+  engine.onResizeObservable.add(updateCameraFraming);
 
   const skyFill = new HemisphericLight("sky-fill", new Vector3(0, 1, 0), scene);
   skyFill.intensity = 0.65;
@@ -256,6 +266,7 @@ export async function createGame(engine, canvas, physicsPlugin) {
     },
     clearInput: input.clear,
     dispose() {
+      engine.onResizeObservable.removeCallback(updateCameraFraming);
       input.dispose();
       controller.dispose();
       scene.dispose();
