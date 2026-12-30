@@ -153,6 +153,57 @@ Establish key light, ambient/environment fill and local lights deliberately. Pre
 ### Effects and environmental motion
 Effects communicate a gameplay event or reinforce identity. Define scale, duration, timing, color, direction, density, audio relationship and cleanup. Keep particles, wind, cloth, foliage and weather coherent. Do not add glow, sparks, fog or shake merely to make the scene look elaborate. Effects must not obscure player, objective, UI or navigation.
 
+### Required rendering and weather capability evaluation
+
+For projects whose approved art direction calls for a rich, cinematic real-time presentation, explicitly evaluate this rendering stack. These are **candidate capabilities to implement and art-direct**, not a checkbox list that must all be enabled at once. Each must earn its cost through a visible improvement in the fixed target frames and on the weakest supported device.
+
+1. **Detailed geometry**
+   - Build hero and framing assets with intentional primary, secondary and tertiary forms; use silhouette and screen-space importance to allocate detail.
+   - Geometry must have correct scale, grounding, normals, UVs, topology and deformation. Detail should remain readable at gameplay distance rather than becoming visual noise.
+   - Use LODs that preserve silhouette and material grouping. Do not inflate triangle counts where normal maps, material breakup or authored silhouettes solve the problem more efficiently.
+
+2. **PBR textures and material authoring**
+   - Use a consistent metallic-roughness workflow where supported by the chosen engine and asset pipeline.
+   - Validate base-color, tangent-space normal, metallic/roughness and ambient-occlusion inputs, channel packing, color spaces, UV scale, mipmaps and texture compression.
+   - Author material variation by surface type: bark, stone, soil, foliage, skin, cloth, leather, metal and wet surfaces must not share one generic response.
+   - Inspect under the actual lighting and at multiple distances. High-resolution maps are not automatically better; avoid noisy detail, tiling repetition and memory waste.
+
+3. **Planar reflections**
+   - Use planar reflections selectively for surfaces where a clear reflected image materially improves the scene: calm water, polished floors or other deliberate mirror-like surfaces.
+   - Define reflection plane, clip plane, render list, update cadence, roughness/blur treatment and fallback behavior. Prevent self-reflection artifacts, clipping errors and reflected objects that should not appear.
+   - Planar reflection often requires an additional scene render and can be expensive on mobile. Restrict resolution, update frequency and reflected object set; compare measured GPU/frame-time cost against the visible gain.
+   - Do not enable planar reflections globally. If the target device cannot sustain them, use an art-directed lower-cost approximation such as environment probes/cubemaps or authored reflection cues.
+
+4. **Emissive materials and bloom**
+   - Use emissive surfaces for actual light-emitting objects and readable focal accents, with controlled intensity and color.
+   - Bloom must be thresholded/controlled so only intended highlights contribute. Prevent broad halos, washed-out colors, UI contamination and loss of material contrast.
+   - Evaluate bloom enabled/disabled in identical captures. Keep it only when it improves focal hierarchy and remains stable at the target render scale.
+   - Where supported, prefer a selective emissive pipeline or layer/mask strategy over making every bright surface bloom.
+
+5. **Volumetric fog**
+   - Use volumetric fog only when it adds directional light scattering, depth separation or a clear atmospheric effect that simpler fog cannot achieve.
+   - Control density, height, anisotropy/scattering, light interaction and temporal stability. Preserve navigation, landmarks, character readability and color hierarchy.
+   - Volumetric methods can be fill-rate and bandwidth intensive. Profile them on the weakest target; provide a quality-tier fallback using height/distance fog, layered cards or authored atmospheric gradients.
+   - Never use fog to hide missing geometry, poor terrain composition or insufficient distant assets.
+
+6. **Color grading and rain**
+   - Color grading is the final coherent transform for the approved palette and exposure, not a filter used to conceal weak materials or lighting. Preserve highlight detail, shadow readability, skin/material separation and accessibility contrast.
+   - Rain must have world-consistent scale, gravity, wind direction, density, depth and camera response. Avoid uniform screen-space streaks that look detached from the environment.
+   - Tie rain to world response where appropriate: wet-surface roughness/specular changes, puddles or ripples, splash particles, foliage/cloth motion, mist and audio cues. Add only the elements that support the scene and fit the budget.
+   - Validate transitions into/out of rain, interior shelter behavior if present, performance, particle overdraw and visual readability. Rain must not obscure objectives or make the camera view noisy.
+
+### Rendering-stack integration gate
+
+Before shipping any of these effects, record for each feature:
+- visual purpose and which target frame it improves;
+- engine/API and exact version verified;
+- implementation scope and quality-tier fallback;
+- GPU/frame-time and memory measurements before/after on target hardware;
+- temporal artifacts, clipping, aliasing and readability checks;
+- evidence that the visual gain is worth the performance cost.
+
+The complete stack is not a universal preset. Build a balanced scene with the few capabilities that serve its art direction; never sacrifice stable frame pacing, gameplay readability or core asset quality to keep an expensive effect enabled.
+
 ## 8. Babylon.js and browser 3D notes
 
 These are patterns, not permission to ignore the project's installed version or architecture:
