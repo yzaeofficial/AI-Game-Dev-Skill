@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "node --test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "report:bundle": "node scripts/report-bundle.mjs"
   },
   "dependencies": {
     "@babylonjs/core": "9.40.0",
