@@ -150,6 +150,7 @@ export async function createGame(engine, canvas, physicsPlugin) {
   const updateCameraFraming = () => {
     const aspect = engine.getRenderWidth() / Math.max(1, engine.getRenderHeight());
     camera.radius = aspect < 0.8 ? 24 : 11;
+    camera.beta = aspect < 0.8 ? 1.22 : 1.05;
     canvas.dataset.cameraRadius = camera.radius.toFixed(2);
   };
   updateCameraFraming();
