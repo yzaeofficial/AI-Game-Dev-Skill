@@ -9,6 +9,8 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 - [PC and mobile game project plan](docs/PROJECT-PLANNING.md) — discovery, engine experiments, concept selection, vertical-slice criteria, and risks.
 - [Game project research register](research/RESEARCH-REGISTER.md) — official technical sources, AI-skill research leads, and experiment templates.
 - [Game originality and product identity](skills/design/GAME-ORIGINALITY-AND-IDENTITY.md) — distinct concepts, gameplay loops, naming, art direction, UI identity and portfolio similarity audits.
+- [Gameplay benchmarking and failure analysis](skills/design/GAMEPLAY-BENCHMARK-AND-FAILURE-ANALYSIS.md) — compare relevant reference games, reverse-engineer observable design, diagnose weak loops and validate fixes.
+- [Polarity Lab benchmark evaluation](docs/GAMEPLAY-BENCHMARK-EVALUATION-POLARITY-LAB.md) — evidence-backed diagnosis of the current magnetic puzzle prototype.
 - [Visual quality and presentation production](skills/visual-quality/SKILL.md) — art direction, detailed environments/trees/characters, animation, lighting, VFX, flicker diagnosis, mobile performance, and visual acceptance gates.
 - [Visual quality gate](docs/VISUAL-QUALITY-GATE.md) — required review evidence, scorecard, blockers and explicit acceptance outcomes.
 
