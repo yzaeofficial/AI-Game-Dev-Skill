@@ -28,8 +28,8 @@ Companion to [Visual Quality Production System](../skills/visual-quality/SKILL.m
 - [ ] Performance measurements and method.
 - [ ] Asset provenance manifest and placeholder inventory.
 
-- [ ] Rendering-stack evaluation for applicable features: detailed geometry, PBR texture/material quality, planar reflections, emissive/bloom, volumetric fog, color grading and rain/weather.
-- [ ] Before/after performance and visual evidence for each expensive effect enabled in the build, plus documented fallbacks for weaker device tiers.
+- [ ] Rendering and asset-quality evaluation for applicable capabilities: production-quality models; detailed geometry; procedural noise; PBR textures and surface-specific roughness; ambient occlusion; HDRI sky/environment lighting; soft shadows; planar reflections; emissive/bloom; particles; subsurface scattering; volumetric fog and volumetric light; color grading and rain/weather.
+- [ ] Before/after visual and performance evidence for each expensive or high-impact capability enabled in the build, plus documented fallbacks for weaker device tiers.
 
 Missing required evidence is BLOCKED or NOT REVIEWED, never an assumed pass.
 
