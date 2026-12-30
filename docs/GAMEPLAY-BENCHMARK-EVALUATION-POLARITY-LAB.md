@@ -157,3 +157,20 @@ This is a test sequence, not a final level list. The new mechanic must be chosen
 - Skill practical validation: **PENDING**
 
 **Conclusion:** Polarity Lab is not a failed premise. It is an underdeveloped puzzle sequence. The next useful investment is not more UI decoration or a large content dump; it is a deliberate progression of distinct puzzle insights, followed by observed playtesting.
+
+
+## 10. Owner feedback: excessive on-screen UI
+
+The owner reports that the in-game interface puts too much information on screen, overlaps, and feels annoying during play. This is direct user feedback about the experience and must be treated as a valid defect report. It is not yet a measured overlap audit because no current target-device capture or runtime bounding-box inspection was supplied in this review.
+
+Source inspection identifies a plausible contributor: the mobile game presents separate four-direction movement and magnetic-pulse pads alongside polarity and other HUD information. The exact amount and location of overlap must be confirmed at the target phone viewport and during active gameplay states, not inferred from source alone.
+
+Required follow-up audit:
+- Capture the actual game at the target phone's native viewport in landscape and any other supported orientation.
+- Inventory every persistent HUD label, control, objective, counter, tutorial, popup, and decoration.
+- Record bounding boxes and identify overlap with other UI and the central gameplay-safe region.
+- Repeat while moving, selecting polarity, pulsing, completing a level, showing a notification, and opening pause/menu states.
+- Remove redundant elements first; consolidate related status; move secondary information to dedicated screens; use contextual prompts and short-lived feedback; reposition remaining controls.
+- Preserve readable text and accessible touch targets. Do not fix clutter by shrinking everything.
+
+This owner feedback is added to the defect register as **CONFIRMED USER-REPORTED EXPERIENCE**, while the exact overlap geometry remains **NOT YET MEASURED**.
