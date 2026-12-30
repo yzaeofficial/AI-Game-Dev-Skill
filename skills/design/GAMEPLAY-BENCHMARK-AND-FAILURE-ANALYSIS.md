@@ -176,6 +176,35 @@ Treat "boring" as a symptom, not a root cause. Investigate at least these failur
 
 Do not prescribe extra content, more effects, more systems, or higher difficulty until the root cause is understood.
 
+## 6A. Screen-space and interface clutter diagnosis
+
+Treat reports such as "too much on screen", "overlapping", "annoying HUD", or "I can't see the game" as a first-class defect category, not a cosmetic preference.
+
+Inspect the live game and captures at the actual target viewport. Inventory every persistent and temporary UI element, including HUD labels, objectives, control legends, counters, notifications, touch controls, reticles, panels, tutorials, decorative frames and browser/system overlays.
+
+For each element record its purpose, decision supported, persistence, bounding box, safe-area relationship, overlap with gameplay, and whether the information is duplicated.
+
+Classify elements as:
+- **Essential persistent:** required for the current decision or operation.
+- **Contextual:** shown only near relevant objects or in a relevant state.
+- **Transient:** brief feedback that clears.
+- **Menu-only:** moved out of active gameplay.
+- **Remove:** duplicate, decorative, stale, or low-value information.
+
+Check static and dynamic overlap. Capture gameplay while moving, aiming/solving, receiving notifications, opening menus, and changing orientation. Use bounding-box assertions for critical elements where practical.
+
+Prioritize corrections in this order:
+1. Remove redundant or nonessential elements.
+2. Consolidate related information.
+3. Move secondary systems to dedicated screens.
+4. Use contextual/progressive disclosure.
+5. Reposition around a protected gameplay-safe region.
+6. Resize only after the hierarchy is correct.
+
+Do not make all UI smaller by default. Do not hide critical controls or accessibility information. Do not stack modal overlays. Do not use icon-only controls without learned meaning or accessible labels.
+
+See [Game UI/UX — Screen-space budget and anti-clutter rules](../ui-ux/GAME-UI-UX.md) for the implementation and acceptance checklist.
+
 ## 7. Audit level and content progression
 
 For every level/mission/encounter, document:
