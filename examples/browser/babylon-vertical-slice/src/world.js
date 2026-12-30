@@ -149,7 +149,7 @@ export async function createGame(engine, canvas, physicsPlugin) {
   // Re-evaluate on orientation/viewport changes without disabling manual zoom.
   const updateCameraFraming = () => {
     const aspect = engine.getRenderWidth() / Math.max(1, engine.getRenderHeight());
-    camera.radius = aspect < 0.8 ? 17 : 11;
+    camera.radius = aspect < 0.8 ? 24 : 11;
     canvas.dataset.cameraRadius = camera.radius.toFixed(2);
   };
   updateCameraFraming();
