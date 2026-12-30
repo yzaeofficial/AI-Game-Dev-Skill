@@ -1,6 +1,6 @@
 # Visual Quality Gate — Review Template
 
-Companion to [Visual Quality Production System](../skills/visual-quality/SKILL.md). Use for the vertical slice and every major visual milestone.
+Companion to [Visual Quality Production System](../skills/visual-quality/SKILL.md) and [Game Originality and Product Identity](../skills/design/GAME-ORIGINALITY-AND-IDENTITY.md). Complete the product-identity gate before visual production and use this template for the vertical slice and every major visual milestone.
 
 ## Product identity gate
 - [ ] Approved GAME-IDENTITY brief.
