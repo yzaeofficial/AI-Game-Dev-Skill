@@ -50,6 +50,33 @@ If the owner has not supplied a sufficiently specific concept:
 
 Do not select the easiest concept merely because it resembles the last project or reuses its existing implementation. Feasibility matters, but it must not silently determine the creative direction.
 
+### Candidate diversity test
+
+Three candidates are not automatically diverse. Before presenting them, classify each candidate by:
+- player role/fantasy;
+- dominant verb (e.g. route, negotiate, build, deduce, perform, survive, command, race);
+- primary decision type (spatial, timing, resource allocation, social/information, tactical, construction, mastery);
+- core-loop structure;
+- challenge/failure model;
+- session structure and camera/interface needs.
+
+Across the candidate set, require at least three materially different dominant verbs and at least three different primary decision types. At least two candidates should differ in genre or play structure when the owner has not specified a genre. Do not satisfy diversity by reskinning the same loop.
+
+For each candidate, write a **mechanics-only pitch** that removes setting, lore, art style and title. If two mechanics-only pitches describe substantially the same repeated player activity and decision pattern, merge or replace one. Explain the distinction in what the player repeatedly does, decides, risks and learns.
+
+Do not force arbitrary genre variety when the owner has specified a genre, accessibility requirement, platform, or production constraint that narrows the field. In that case, demonstrate diversity through distinct mechanics and decision structures within the permitted space.
+
+### Candidate quality and feasibility review
+
+Score each candidate from 0–2 on:
+- **Clarity:** can the player fantasy and core loop be explained precisely?
+- **Agency:** does the player make meaningful decisions rather than follow a checklist?
+- **Distinctiveness:** is the mechanics-only pitch distinct from the portfolio and other candidates?
+- **Prototypeability:** can a small slice prove the central mechanic?
+- **Scope fit:** can the concept meet platform, time, skill and asset constraints without quietly changing its identity?
+
+A candidate with 0 in clarity, agency or distinctiveness must be revised or rejected. Do not simply select the highest sum: explain the trade-offs and preserve the strongest distinctive concept even if it is not the cheapest. Do not invent owner preferences; present the candidates and ask for a decision when the choice materially affects the product.
+
 ## 3. Define a game identity brief
 
 Before coding, create a concise, owner-reviewable brief.
