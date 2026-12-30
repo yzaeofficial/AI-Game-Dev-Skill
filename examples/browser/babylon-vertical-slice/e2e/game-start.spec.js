@@ -55,7 +55,7 @@ test("keeps the first page lightweight and starts the 3D game on demand", async 
   const initialX = Number(await canvas.getAttribute("data-player-x"));
   if (testInfo.project.name === "chromium-mobile-emulation") {
     // Portrait emulation should start with the wider framing, while leaving manual zoom available.
-    await expect.poll(async () => Number(await canvas.getAttribute("data-camera-radius"))).toBeGreaterThan(16);
+    await expect.poll(async () => Number(await canvas.getAttribute("data-camera-radius"))).toBeGreaterThan(23);
     const joystick = page.locator("#joystick");
     const bounds = await joystick.boundingBox();
     if (!bounds) throw new Error("Movement joystick has no visible bounds.");
