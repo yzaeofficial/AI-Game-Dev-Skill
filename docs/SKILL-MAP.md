@@ -49,6 +49,17 @@ For Blender-based humanoid generation, MPFB/MakeHuman rigging, GLB export, per-a
 
 See [Game Environment Art](../skills/environment-art/SKILL.md).
 
+## 2C. Visual quality and presentation
+
+- Set a coherent art direction and visual hierarchy before producing content at scale.
+- Build detailed, varied trees and environments with camera-aware LODs.
+- Review character models, materials, deformation, animation transitions, and gameplay-distance readability.
+- Design lighting, atmosphere, abilities, and VFX as one consistent visual language.
+- Diagnose flicker and instability with controlled, single-variable tests.
+- Gate visual completion on runtime evidence and target-device performance, not source inspection or a green CI badge.
+
+See [Visual Quality and Presentation Production](../skills/visual-quality/SKILL.md).
+
 ## 3. Architecture and foundations
 
 - Choose an engine/framework based on project constraints.

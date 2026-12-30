@@ -13,6 +13,7 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 
 | Skill / guide | Purpose |
 |---|---|
+| [Visual quality and presentation production](skills/visual-quality/SKILL.md) | Art direction, environment and tree detail, character quality, animation, materials, lighting, VFX, flicker diagnosis, mobile performance, and visual acceptance. |
 | [Game character development](skills/characters/SKILL.md) | Character identity and design, modeling, rigging, animation, engine integration, and mobile verification. |
 | [Blender + MPFB + MakeHuman character pipeline](skills/characters/BLENDER-MPFB-PIPELINE.md) | Human generation, rigging, GLB export, asset provenance, licensing, and validation. |
 | [Game environment art](skills/environment-art/SKILL.md) | Terrain, vegetation, composition, materials, lighting, environment-state changes, and visual QA. |
@@ -20,7 +21,7 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 | [Evidence-driven game debugging](skills/debugging/SKILL.md) | Root-cause investigation across browser, Three.js, gameplay, assets, performance, tests, and builds. |
 | [Debugging research references](skills/debugging/REFERENCES.md) | Official documentation and community research. |
 | [Modern C++ game development](skills/cpp/SKILL.md) | C++ language foundations, Unreal-specific rules, native engine work, debugging, and profiling. |
-| [Programming language map](skills/languages/PROGRAMMING-LANGUAGE-MAP.md) | C++, C#, Rust, TypeScript, JavaScript, GDScript, Lua/Luau, and Python. |
+| [Programming language map](skills/languages/PROGRAMMING-LANGUAGE-MAP.md) | C++, C#, Rust, TypeScript/JavaScript, GDScript, Lua/Luau, and Python. |
 | [Engine ecosystem map](skills/engines/ENGINE-ECOSYSTEM-MAP.md) | Alternative engines and selection guidance. |
 
 ### Gameplay, systems, and production skills
@@ -74,7 +75,7 @@ This catalog tracks reusable AI-agent skills, workflows, and technical reference
 | [chrislaupama/threejs-game-studio](https://github.com/chrislaupama/threejs-game-studio) | Three.js game production and verification | MIT license checked in earlier research; verify current revision and API assumptions before adopting code. |
 | [Nice-Wolf-Studio/claude-skills-threejs-ecs-ts](https://github.com/Nice-Wolf-Studio/claude-skills-threejs-ecs-ts) | Three.js profiling | Search surfaced target-device profiling, renderer statistics, WebGL inspection, and GPU profiling. License review still required before copying. |
 | [NaveedTechLab/skills-library](https://github.com/NaveedTechLab/skills-library) | WebGL performance | Search surfaced browser profiling and WebGL debugging tool references. License review still required before copying. |
-| [stas00/the-art-of-debugging](https://github.com/stas00/the-art-of-debugging) | General systems debugging | Broad reference for crashes, hangs, memory pressure, and performance diagnosis. |
+| [stas00/the-art-of-debugging](https://github.com/stas00/the-art-of-debugging) | General systems debugging | Broad reference for crashes, hangs, memory pressure, and performance. |
 
 ## Engine-specific research references
 

@@ -8,6 +8,7 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 
 - [PC and mobile game project plan](docs/PROJECT-PLANNING.md) — discovery, engine experiments, concept selection, vertical-slice criteria, and risks.
 - [Game project research register](research/RESEARCH-REGISTER.md) — official technical sources, AI-skill research leads, and experiment templates.
+- [Visual quality and presentation production](skills/visual-quality/SKILL.md) — art direction, detailed environments/trees/characters, animation, lighting, VFX, flicker diagnosis, mobile performance, and visual acceptance gates.
 
 - [Game character development](skills/characters/SKILL.md) — design, model, rig, animate, integrate, and verify mobile-ready characters.
 - [Evidence-driven game debugging](skills/debugging/SKILL.md) — root-cause-first bug investigation and regression prevention.
@@ -32,6 +33,7 @@ The goal is to plan, design, build, test, optimize, debug, and ship games with r
 - [Game UI/UX](skills/ui-ux/GAME-UI-UX.md) and [game feel](skills/feel/GAME-FEEL.md)
 - [Game audio design](skills/audio/GAME-AUDIO-DESIGN.md)
 - [Game asset production](skills/assets/GAME-ASSET-PRODUCTION.md)
+- [Game environment art](skills/environment-art/SKILL.md)
 - [Level design](skills/level-design/LEVEL-DESIGN.md) and [procedural generation](skills/procedural/PROCEDURAL-GENERATION.md)
 - [Save systems](skills/save/SAVE-SYSTEMS.md) and [multiplayer networking](skills/networking/MULTIPLAYER-NETWORKING.md)
 - [Shader programming](skills/shaders/SHADER-PROGRAMMING.md) and [performance optimization](skills/performance/PERFORMANCE-OPTIMIZATION.md)
