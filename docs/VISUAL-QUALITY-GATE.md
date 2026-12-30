@@ -2,6 +2,16 @@
 
 Companion to [Visual Quality Production System](../skills/visual-quality/SKILL.md). Use for the vertical slice and every major visual milestone.
 
+## Product identity gate
+- [ ] Approved GAME-IDENTITY brief.
+- [ ] Concept comparison includes materially different candidates or documented owner-specified constraints.
+- [ ] Portfolio similarity audit covers prior concepts, core loops, naming, art direction and UI.
+- [ ] No mandatory redesign trigger remains, or intentional sequel/shared-brand reuse is owner-approved.
+- [ ] UI wireframes are derived from this game's player tasks and compared side by side with previous projects.
+- [ ] Identity slice demonstrates the actual core loop and distinct interface, not only a polished menu or scene.
+
+Record the originality outcome: PASS / FAIL / BLOCKED / NOT REVIEWED. Visual-quality review cannot override a failed or blocked product-identity gate.
+
 ## Review identity
 - Project:
 - Branch / commit:
