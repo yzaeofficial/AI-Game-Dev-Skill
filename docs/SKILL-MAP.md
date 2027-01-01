@@ -158,3 +158,16 @@ See [Mobile Browser Game Development](../skills/mobile-web/SKILL.md).
 ## Practical readiness standard
 
 A skill is not considered practically verified because it has been read. Require a runnable example, a successful build or execution, relevant tests, version notes, and a record of what could not be tested.
+
+
+## 11. Browser game production
+
+- Select the engine from requirements and matched vertical-slice experiments.
+- Establish a pinned browser 3D foundation and separate simulation, presentation, input, and lifecycle.
+- Build PBR rendering from correct assets, environment lighting, direct lighting, and measured quality tiers.
+- Use documented Physics V2 character movement and explicitly handle Havok/WASM SIMD compatibility.
+- Validate glTF/GLB provenance, loader extensions, compression decoders, and runtime memory.
+- Test touch, viewport changes, tab lifecycle, and performance on real mobile devices.
+- Gate release on clean install/build, browser tests, device tests, and production revision verification.
+
+See the [Browser Game Skill Router](BROWSER-GAME-ROUTER.md) and the [Babylon.js Browser Vertical Slice](../examples/browser/babylon-vertical-slice/README.md). These are guidance and a reference implementation; do not mark runtime or device coverage verified until the tests have actually passed.\n### Browser engine adapters\n\nThe primary reference implementation is Babylon.js. Use the [Browser Engine Portfolio](../skills/browser-engine-portfolio/SKILL.md) for comparison and migration decisions, the [Three.js adapter](../skills/browser-threejs/SKILL.md) for renderer-centric projects, and the [PlayCanvas adapter](../skills/browser-playcanvas/SKILL.md) for Editor/code-first workflows. These alternative-engine guides are reviewed guidance, not tested projects.\n

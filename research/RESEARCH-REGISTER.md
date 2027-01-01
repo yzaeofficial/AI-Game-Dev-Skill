@@ -277,3 +277,90 @@ Sources:
 - https://godotengine.org/article/gabe-stable-release/
 
 Do not mark compatibility as verified until the editor starts, a project runs, and an exported APK installs and launches.
+
+
+## 11. Browser 3D engine and Babylon.js version snapshot (2026-12-27)
+
+### Selected reference path
+
+Babylon.js is the selected first implementation path for browser 3D. The official release page showed 9.40.0 (released 2026-12-14) as the latest stable release observed on this review date. npm metadata showed matching `@babylonjs/core` and `@babylonjs/loaders` packages at 9.40.0 (Apache-2.0). `@babylonjs/havok` is independently versioned; npm metadata showed 1.3.14 (MIT). Pin matching core/loaders versions and the Havok version independently. These are dated observations, not future upgrade guidance.
+
+### Verified official source observations
+
+| Topic | Source | Finding / caveat |
+|---|---|---|
+| Babylon release | https://github.com/BabylonJS/Babylon.js/releases | 9.40.0 shown as latest; release date 2026-12-14. |
+| Core package | https://www.npmjs.com/package/@babylonjs/core | 9.40.0; Apache-2.0. |
+| Loader package | https://www.npmjs.com/package/@babylonjs/loaders | 9.40.0; Apache-2.0; glTF loader is registered by importing the loader package. |
+| Havok package | https://www.npmjs.com/package/@babylonjs/havok | 1.3.14; MIT; WASM physics package is separately versioned. |
+| Physics architecture | https://doc.babylonjs.com/features/featuresDeepDive/physics | Babylon documentation recommends Physics V2 over legacy V1; Havok is the documented built-in modern integration. |
+| Character controller | https://doc.babylonjs.com/features/featuresDeepDive/physics/characterController | Documents `PhysicsCharacterController`, `checkSupport`, `setVelocity`, `integrate`, and `getPosition`. |
+| Havok browser constraint | https://doc.babylonjs.com/features/featuresDeepDive/physics/havokPlugin/ | WebAssembly SIMD is required; docs state unsupported on iOS earlier than 16.4. Later iOS/browser combinations still require physical validation. |
+| WebGPU | https://doc.babylonjs.com/setup/support/webGPU | WebGPU and WebGL are maintained side-by-side; WebGPU initialization is asynchronous and support is device/browser dependent. |
+| PBR | https://doc.babylonjs.com/features/featuresDeepDive/materials/using/introToPBR | glTF metallic-roughness convention is recommended. |
+| Environment lighting | https://doc.babylonjs.com/features/featuresDeepDive/materials/using/HDREnvironment/ | Prefiltered .env/.dds environment textures are recommended for runtime efficiency. |
+| glTF loading | https://doc.babylonjs.com/features/featuresDeepDive/importers/glTF | Use `@babylonjs/loaders`; compression extensions require matching decoder/transcoder setup. |
+
+### Sample implementation status
+
+The repository includes `examples/browser/babylon-vertical-slice` with pinned dependencies, a capsule character controller, a collectible loop, keyboard/touch input, Node unit tests, and production-preview Chromium E2E tests. Node tests, production build, desktop keyboard movement, and Pixel 7 mobile-emulated joystick movement have passed in CI (see section 12). Physical Android Chrome and iOS Safari hardware tests remain **NOT RUN**.
+
+### Browser engine comparison policy
+
+The engine choice is a project decision. Babylon.js is the selected initial path because it provides integrated browser 3D systems. Three.js remains appropriate when a project needs a lower-level rendering foundation; PlayCanvas when editor workflow and collaboration are key; Phaser for 2D. Unity Web and Godot Web require exact-version export and mobile-browser feasibility checks. Do not infer engine performance from marketing material or desktop-only tests.
+
+### Alternative browser engine snapshot (2026-12-27)
+
+- **Three.js:** npm latest tag observed at **0.188.0**, MIT. Its WebGLRenderer uses WebGL 2 (WebGL 1 removed since r163). WebGPURenderer is designed as a universal renderer with WebGL 2 fallback, but renderer/material feature compatibility must be tested for the exact version.
+  - https://www.npmjs.com/package/three
+  - https://threejs.org/docs/pages/WebGLRenderer
+  - https://threejs.org/manual/pages/webgpurenderer
+  - https://threejs.org/license/
+- **PlayCanvas Engine:** npm latest stable tag observed at **2.25.0**, MIT. Official docs describe WebGL 2 as the default backend and WebGPU as opt-in with WebGL 2 fallback. The published browser matrix is a minimum compatibility statement, not a performance guarantee.
+  - https://www.npmjs.com/package/playcanvas
+  - https://developer.playcanvas.com/user-manual/engine/versioning/
+  - https://developer.playcanvas.com/user-manual/engine/supported-browsers/
+  - https://developer.playcanvas.com/user-manual/graphics/
+
+No Three.js or PlayCanvas example is included or marked verified. The selected primary implementation remains Babylon.js; the additional guides are version-aware architecture adapters only.
+
+
+## 12. Browser E2E and production-entry verification (2026-12-29)
+
+### Playwright version snapshot
+- `@playwright/test` pinned at **1.66.1**, Apache-2.0.
+- The npm registry showed 1.66.1 as the `latest` tag on 2026-12-29; the official Microsoft Playwright release page records v1.66.1 (2026-12-18).
+- Sources:
+  - https://www.npmjs.com/package/@playwright/test
+  - https://github.com/microsoft/playwright/releases/tag/v1.66.1
+
+### Browser verification achieved
+The Babylon vertical slice now has two HTML entry points:
+- `index.html`: small landing page; does not import Babylon or Havok.
+- `game.html`: loads the Babylon/Havok runtime after explicit Start Game navigation.
+
+GitHub Actions run [#52467024435](https://github.com/yzaeofficial/AI-Game-Dev-Skill/actions/runs/52467024435) passed:
+- `npm ci --no-audit --no-fund`
+- `npm test` (4 Node tests)
+- `npm run build`
+- Playwright desktop Chromium and Pixel 7 mobile emulation (2 E2E project tests), served from Vite's production preview.
+
+The E2E assertions cover: no Babylon/game JavaScript asset requests on the landing page; navigation to `game.html`; visible gameplay HUD and jump control; at least one rendered frame; keyboard movement on desktop; joystick movement in Pixel 7 emulation; WebGL2 context not lost; Havok WASM response status 200 with `application/wasm`; and no uncaught page errors. Desktop and mobile-emulated gameplay screenshots are retained as CI artifacts.
+
+### Production build measurement
+Observed in the same CI build:
+- 50 JavaScript assets: approximately 2.40 MB raw / 592 KB gzip.
+- Game entry chunk: approximately 1.61 MB raw / 409 KB gzip.
+- Havok WASM: approximately 2.09 MB raw / 664 KB gzip.
+- Landing HTML: approximately 1.08 KB raw / 0.58 KB gzip.
+- Landing JavaScript entry: approximately 0.20 KB.
+- Vite still warns that the game entry chunk exceeds 500 KB. The full game payload and asset request fan-out are not mobile-optimized.
+
+### Babylon modular-import and bundling findings
+- Deep imports require explicit Physics V2 scene/node component registration in this sample:
+  - `@babylonjs/core/Physics/joinedPhysicsEngineComponent`
+  - `@babylonjs/core/Physics/v2/physicsEngineComponent`
+- With Vite, import `@babylonjs/havok/lib/esm/HavokPhysics.wasm?url` and pass the URL through the Havok module factory's `locateFile` option. A successful HTTP 200 alone is insufficient; verify the response MIME type is `application/wasm`.
+- The engine render loop must explicitly call scene rendering after simulation updates.
+- A custom Rollup `manualChunks` function that grouped Babylon's internal modules by folder produced a production-only temporal-dead-zone error (`Cannot access 'mt' before initialization`). Removing the internal grouping restored runtime startup. Keep the app-level multi-page boundary; do not arbitrarily partition Babylon internals without testing the exact production bundle.
+- Playwright Pixel 7 is device emulation, not a physical Android device. Physical Android Chrome and iOS Safari tests remain **NOT RUN**.
